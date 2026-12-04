@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conselho Lótus Yoga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* VOICE: reunião de conselho de uma rede de yoga; tom de dossiê confidencial que vira ata.
+   IDEA: a página é a pauta impressa da reunião; cada decisão é votada e depois os dados falam.
+   PICTURE: o mapa das 5 unidades, coberto de neblina, que clareia a cada descoberta.
+   COLOUR and TYPE: verde-floresta da marca em campo pleno, sálvia de apoio, coral da flor de lótus como acento;
+   Cormorant Garamond nos títulos, Nunito Sans no texto, JetBrains Mono no SQL.
+   LAYOUT: capa de convocação; depois mapa fixo à esquerda e pauta rolando à direita; ata, quiz e a aba de desenvolvimento. */
+:root{
+  color-scheme:dark;
+  --bg:#0D241E; --bg2:#112D25; --panel:#15372D; --panel2:#1B4236; --line:#2A5246;
+  --ink:#EEF3EA; --muted:#A7C1B4; --soft:#7FA595;
+  --sage:#8FC4A6; --accent:#EC8C63; --accent-ink:#1E0F08; --accent-soft:rgba(236,140,99,.16);
+  --good:#86D6A9; --good-soft:rgba(134,214,169,.14); --bad:#F2917F; --bad-soft:rgba(242,145,127,.14);
+  --paper:#F4EFE4; --paper-ink:#1F2E28;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --fog:1;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+/* neblina da página: some conforme os problemas são resolvidos */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(60% 40% at 15% 20%,rgba(180,205,195,.10),transparent 70%),
+    radial-gradient(50% 35% at 85% 70%,rgba(180,205,195,.08),transparent 70%),
+    radial-gradient(70% 50% at 50% 110%,rgba(180,205,195,.10),transparent 70%);
+  opacity:var(--fog);transition:opacity 1.2s ease}
+
+/* ---------- topo ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(13,36,30,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1320px;margin:0 auto;padding:10px max(16px,3vw);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:24px;font-weight:700;white-space:nowrap}
+.brand svg{flex:none}
+.tabs{display:flex;gap:4px}
+.tab{background:none;border:0;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:15px;color:var(--muted);min-height:44px}
+.tab[aria-selected="true"]{background:var(--panel2);color:var(--ink)}
+.tab:hover{color:var(--ink)}
+.score{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.chip b{font-family:var(--mono);font-size:15px}
+.chip.c-council b{color:var(--accent)}
+.chip.c-data b{color:var(--good)}
+
+main{position:relative;z-index:1}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(16px,3vw)}
+
+/* ---------- capa ---------- */
+.cover{padding-block:clamp(40px,7vw,96px) clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{color:var(--sage);font-weight:700;font-size:15px;margin-bottom:14px}
+.cover h1{font-size:clamp(44px,6.2vw,84px);letter-spacing:-.01em}
+.cover h1 em{font-style:italic;color:var(--accent)}
+.lede{margin-top:20px;font-size:19px;color:var(--muted);max-width:58ch}
+.lede strong{color:var(--ink)}
+.pauta{margin-top:26px;background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:22px 24px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-.6deg);max-width:560px}
+.pauta h2{font-size:24px;margin-bottom:10px}
+.pauta ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:16px}
+.pauta li::marker{font-family:var(--display);font-weight:700}
+.pauta small{display:block;margin-top:12px;color:#5b6b63;font-size:13px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{background:#F7E9B8;color:#2C2A1E;padding:14px 16px 16px;border-radius:3px;font-size:15px;line-height:1.4;box-shadow:0 10px 24px rgba(0,0,0,.35);position:relative;transition:transform .5s,opacity .5s}
+.note:nth-child(2n){transform:rotate(1.4deg);background:#F3DCC7}
+.note:nth-child(2n+1){transform:rotate(-1.2deg)}
+.note:nth-child(3){background:#DCEBD8}
+.note b{display:block;font-family:var(--display);font-size:20px;margin-bottom:4px}
+.note .stamp{position:absolute;right:10px;bottom:8px;font:700 12px var(--mono);color:#1F6B47;border:2px solid #1F6B47;padding:2px 6px;border-radius:4px;transform:rotate(-8deg);opacity:0;transition:opacity .4s}
+.note.done{opacity:.72}
+.note.done .stamp{opacity:1}
+.note.done p{text-decoration:line-through;text-decoration-color:rgba(31,107,71,.6)}
+
+/* ---------- palco com mapa fixo ---------- */
+.stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-bottom:40px}
+.mapcol{position:sticky;top:84px}
+.mapcard{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;position:relative;overflow:hidden}
+.mapcard h2{font-size:26px}
+.mapcard .sub{color:var(--muted);font-size:14px;margin-top:2px}
+.mapbox{position:relative;margin-top:10px}
+.map{display:block;width:100%;height:auto}
+.fogveil{position:absolute;inset:0;pointer-events:none;border-radius:12px;
+  background:radial-gradient(80% 70% at 50% 50%,rgba(200,220,210,.22),rgba(200,220,210,.05));
+  backdrop-filter:blur(calc(var(--fog) * 1.5px));-webkit-backdrop-filter:blur(calc(var(--fog) * 1.5px));
+  opacity:var(--fog);transition:opacity 1.2s ease}
+.map .grid{stroke:rgba(143,196,166,.12);stroke-width:1}
+.map .route{stroke:rgba(143,196,166,.35);stroke-width:1.4;fill:none;stroke-dasharray:3 6}
+.map .u-name{fill:var(--ink);font:700 15px var(--body)}
+.map .u-tag{font:600 12.5px var(--mono)}
+.map .u-tag.pending{fill:var(--soft)}
+.map .u-tag.alert{fill:var(--bad)}
+.map .u-tag.ok{fill:var(--good)}
+.map .ring{fill:none;stroke-width:2;opacity:.9}
+.map .dot{stroke:var(--bg2);stroke-width:3;transition:fill .6s}
+@media (prefers-reduced-motion:no-preference){.map .pulse{animation:pulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.money{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bad-soft);border:1px solid rgba(242,145,127,.35)}
+.money small{display:block;color:var(--muted);font-size:13px}
+.money b{font:700 clamp(26px,3vw,34px) var(--display);color:var(--bad)}
+
+/* ---------- pauta (passos) ---------- */
+.steps{display:flex;flex-direction:column;gap:clamp(40px,8vh,96px);padding-top:8px}
+.step{min-height:70vh;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.step-n{display:inline-flex;align-items:center;gap:10px;color:var(--sage);font-weight:800;font-size:15px}
+.step-n i{font-style:normal;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--sage);display:grid;place-items:center;font-family:var(--display);font-size:18px}
+.step h2{font-size:clamp(34px,4vw,50px)}
+.step .ctx{color:var(--muted);font-size:18px;max-width:60ch}
+.step .ctx strong{color:var(--ink)}
+.ask{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ask h3{font-family:var(--body);font-size:19px;font-weight:800;line-height:1.35}
+.ask .hint{color:var(--muted);font-size:14px;margin-top:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;min-height:56px;border-radius:12px;background:var(--bg2);border:1.5px solid var(--line);cursor:pointer;font-size:16px;font-weight:600;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--sage)}
+.opt .l{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);font:700 15px var(--mono)}
+.opt.chosen{border-color:var(--accent);background:var(--accent-soft)}
+.opt.chosen .l{background:var(--accent);color:var(--accent-ink)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.right .l{background:var(--good);color:#0D241E}
+.opt.wrong{border-color:var(--bad)}
+.opt .tagv{margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap}
+.revealbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;font-weight:800;font-size:16px;background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.06)}
+.btn[disabled]{opacity:.4;cursor:default;filter:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.verdict{font-weight:700;font-size:15px}
+.verdict.ok{color:var(--good)}.verdict.no{color:var(--bad)}
+
+.reveal{display:flex;flex-direction:column;gap:16px;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.codebox{background:#0A1C17;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.codehead .feat{display:flex;gap:6px;flex-wrap:wrap}
+.codehead .feat span{font:600 12px var(--mono);padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.copy{background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);padding:5px 10px;cursor:pointer;font-size:13px;min-height:32px}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 var(--mono);color:#D8E6DE;tab-size:4}
+pre .k{color:#F2A07E;font-weight:600}
+pre .s{color:#BFE3A0}
+pre .c{color:#6F9384;font-style:italic}
+pre .n{color:#9CD3F2}
+.result{background:var(--paper);color:var(--paper-ink);border-radius:14px;padding:16px 18px}
+.result h4{margin:0 0 10px;font:800 14px var(--body);color:#4C5E55}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px}
+.bar .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{display:block;height:22px;background:#E2DACB;border-radius:6px;overflow:hidden}
+.bar .fl{display:block;height:100%;width:0;background:#5E8C78;border-radius:6px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bar.hot .fl{background:#D9663D}
+.bar .v{text-align:right;font:700 15px var(--mono)}
+.bar .x{grid-column:1/-1;font-size:13px;color:#5B6B63;margin-top:-4px}
+.fact{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:var(--good-soft);border:1px solid rgba(134,214,169,.35)}
+.fact .ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--good);color:#0D241E;display:grid;place-items:center;font-weight:900}
+.fact p{font-size:18px;font-weight:700;line-height:1.4}
+.fact p span{display:block;font-weight:400;font-size:15px;color:var(--muted);margin-top:4px}
+.myths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.myth{padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.myth .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:800}
+.myth .h em{font-style:normal;font:700 12px var(--mono);white-space:nowrap}
+.myth.no .h em{color:var(--bad)}.myth.yes .h em{color:var(--good)}.myth.na .h em{color:var(--soft)}
+.myth p{font-size:14.5px;color:var(--muted);margin-top:6px}
+.myth p b{color:var(--ink)}
+.gauge{display:grid;gap:8px}
+.gauge .track{position:relative;height:34px;border-radius:10px;background:#E2DACB;overflow:hidden}
+.gauge .now{position:absolute;inset:0 auto 0 0;width:0;background:#D9663D;transition:width 1.2s ease;display:flex;align-items:center;padding-left:10px;color:#fff;font:700 14px var(--mono);white-space:nowrap}
+.gauge .goal{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--paper-ink)}
+.gauge .lbls{display:flex;justify-content:space-between;font-size:13px;color:#5B6B63}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#D9D0BE;border-radius:10px;overflow:hidden;margin-top:12px}
+.kv div{background:#EFE8DA;padding:10px 12px}
+.kv b{display:block;font:700 19px var(--mono)}
+.kv span{font-size:12.5px;color:#5B6B63}
+.decide{background:var(--panel);border:1px dashed var(--sage);border-radius:16px;padding:18px}
+.decide h3{font-family:var(--body);font-size:18px;font-weight:800}
+.answer{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--bg2);border-left:4px solid var(--good);font-size:16px}
+
+/* rápidas */
+.quick{display:grid;gap:12px}
+.qcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);opacity:.35;transform:translateY(10px);transition:opacity .6s,transform .6s}
+.qcard.on{opacity:1;transform:none}
+.qcard .big{font:700 34px var(--display);color:var(--sage);line-height:1;min-width:3.2ch}
+.qcard h3{font-family:var(--body);font-size:17px;font-weight:800}
+.qcard p{color:var(--muted);font-size:15px;margin-top:4px}
+.qcard p b{color:var(--ink)}
+.qcard .src{display:block;margin-top:6px;font:12px var(--mono);color:var(--soft)}
+
+/* ---------- ata ---------- */
+.ata{padding-block:clamp(40px,6vw,80px)}
+.atapaper{background:var(--paper);color:var(--paper-ink);border-radius:8px;padding:clamp(22px,4vw,48px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.atapaper h2{font-size:clamp(36px,4.6vw,56px)}
+.atapaper .meta{color:#5B6B63;margin-top:6px}
+.atagrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin-top:26px}
+.dec{border-top:2px solid var(--paper-ink);padding-top:12px}
+.dec h3{font-size:26px}
+.dec .why{font-size:15px;color:#4C5E55;margin-top:4px}
+.dec .what{margin-top:8px;font-weight:700;font-size:16px}
+.dec .what::before{content:"Decisão: ";color:#B4532A}
+.final{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border-top:1px solid #CFC6B4;padding-top:18px}
+.final .score2{display:flex;gap:22px;flex-wrap:wrap}
+.final .score2 div{display:flex;flex-direction:column}
+.final .score2 b{font:700 40px var(--display);line-height:1}
+.final .score2 span{font-size:13px;color:#5B6B63}
+.final .moral{font-family:var(--display);font-style:italic;font-size:clamp(22px,2.6vw,30px);max-width:30ch}
+
+/* ---------- quiz ---------- */
+.quiz{padding-bottom:clamp(40px,6vw,80px)}
+.quiz-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.quiz-h h2{font-size:clamp(34px,4vw,50px)}
+.quiz-h p{color:var(--muted)}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.qz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qz .num{color:var(--sage);font-weight:800;font-size:14px}
+.qz h3{font-family:var(--body);font-size:17.5px;font-weight:800;line-height:1.35;margin-top:4px}
+.qz .opts{grid-template-columns:1fr}
+.qz .opt{min-height:48px;font-size:15px}
+.qz .exp{margin-top:12px;font-size:15px;color:var(--muted);padding:12px 14px;border-radius:10px;background:var(--bg2)}
+.qz .exp b{color:var(--ink)}
+
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:13.5px;padding:22px max(16px,3vw);text-align:center}
+
+
+/* ---------- conclusões ---------- */
+.concl{padding-block:clamp(48px,7vw,96px);position:relative;z-index:1}
+.ch{font-size:clamp(36px,4.6vw,60px);max-width:22ch}
+.ch2{font-size:clamp(30px,3.4vw,44px);margin-top:clamp(40px,6vw,72px)}
+.clede{color:var(--muted);font-size:18px;margin-top:10px;max-width:62ch}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:26px}
+.ccard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;grid-template-columns:minmax(0,.7fr) repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.ccard header{align-self:center}
+.ccard header h3{font-size:34px}
+.ccard header span{font:italic 600 22px var(--display);color:var(--accent)}
+.cstep{border-radius:12px;padding:14px 16px}
+.cstep em{display:block;font-style:normal;font-weight:800;font-size:15px;margin-bottom:6px}
+.cstep p{font-size:18px;line-height:1.45}
+.cstep.antes{background:var(--bg2)}.cstep.antes em{color:var(--soft)}.cstep.antes p{color:var(--muted)}
+.cstep.now{background:var(--good-soft);border:1px solid rgba(134,214,169,.3)}.cstep.now em{color:var(--good)}
+.cstep.dec{background:var(--accent-soft);border:1px solid rgba(236,140,99,.35)}.cstep.dec em{color:var(--accent)}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;align-items:start}
+.acard{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.acard:last-child:nth-child(odd){grid-column:1/-1}
+.atopic{font-weight:800;font-size:13.5px;color:var(--sage)}
+.acard h3{font-family:var(--body);font-size:17px;font-weight:800;line-height:1.35}
+.abig{font:700 clamp(28px,2.8vw,36px)/1.1 var(--display);color:var(--accent)}
+.atxt{font-size:15px;color:var(--muted)}
+.afeat{display:flex;flex-wrap:wrap;gap:6px}
+.afeat span{font:600 12px var(--mono);padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--muted)}
+.asql summary{cursor:pointer;font-weight:800;font-size:14.5px;color:var(--sage);min-height:40px;display:flex;align-items:center;gap:8px}
+.asql summary .mono{font-weight:400;font-size:12.5px;color:var(--soft)}
+.asql .codebox{margin-top:6px}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.lcard{border-top:3px solid var(--sage);padding-top:12px}
+.lcard h3{font-size:24px}
+.lcard p{color:var(--muted);font-size:15.5px;margin-top:6px}
+.lcard:last-child{border-top-color:var(--accent)}
+.moral2{font:italic 600 clamp(28px,3.4vw,44px) var(--display);text-align:center;margin-top:clamp(40px,6vw,72px);color:var(--ink)}
+@media (max-width:1200px){.ccard{grid-template-columns:repeat(3,minmax(0,1fr))}.ccard header{grid-column:1/-1}.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){.ccard,.agrid,.lgrid{grid-template-columns:minmax(0,1fr)}}
+/* ---------- desenvolvimento ---------- */
+.dev{padding-block:clamp(32px,5vw,64px)}
+.devhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.devhead h1{font-size:clamp(40px,5vw,64px)}
+.devhead p{color:var(--muted);max-width:62ch;margin-top:10px}
+.prog{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;min-width:240px}
+.prog b{font:700 44px var(--display);color:var(--good);line-height:1}
+.prog span{display:block;color:var(--muted);font-size:14px}
+.prog .pt{height:8px;border-radius:4px;background:var(--bg2);margin-top:10px;overflow:hidden}
+.prog .pt i{display:block;height:100%;width:100%;background:var(--good)}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.files span{font:13px var(--mono);padding:6px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+.items{margin-top:26px;display:grid;gap:10px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item summary{list-style:none;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;min-height:64px}
+.item summary::-webkit-details-marker{display:none}
+.cb{width:26px;height:26px;border-radius:7px;background:var(--good);display:grid;place-items:center;flex:none}
+.cb svg{width:16px;height:16px}
+.item .no{font:700 22px var(--display);color:var(--sage);width:2ch;text-align:right}
+.item .tt{font-weight:800;font-size:17px}
+.item .tt small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+.item .arq{font:12.5px var(--mono);color:var(--soft);white-space:nowrap}
+.item[open] summary{border-bottom:1px solid var(--line)}
+.ibody{padding:18px;display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{background:var(--bg2);border-radius:12px;padding:14px 16px}
+.box h4{margin:0 0 6px;font-size:14px;color:var(--sage);font-weight:800}
+.box p,.box li{font-size:15.5px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--muted);font-weight:700;font-size:13px}
+.tbl td.c{font:600 13px var(--mono);color:var(--accent);white-space:nowrap}
+.rel{display:grid;gap:6px;font:14px/1.5 var(--mono)}
+.rel div{padding:8px 12px;background:var(--bg2);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.rel u{text-decoration-thickness:2px;text-underline-offset:3px;color:var(--ink)}
+.rel i{color:var(--sage)}
+.alg{font:16px/1.7 var(--mono);padding:14px 16px;background:#0A1C17;border:1px solid var(--line);border-radius:12px;overflow-x:auto;white-space:nowrap}
+.alg .op{color:var(--accent);font-weight:700}
+.alg sub{font-size:12px;color:var(--sage)}
+.acid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.acid div{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.acid b{font:700 26px var(--display);color:var(--accent)}
+.acid p{font-size:14px;color:var(--muted)}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.explain div{border-radius:12px;padding:12px 14px;background:var(--bg2)}
+.explain .bad{border:1px solid rgba(242,145,127,.4)}.explain .good{border:1px solid rgba(134,214,169,.4)}
+.explain b{font:700 28px var(--mono)}
+.explain .bad b{color:var(--bad)}.explain .good b{color:var(--good)}
+.explain span{display:block;font-size:13.5px;color:var(--muted)}
+
+.tools{margin-top:28px}
+.tools h2{font-size:clamp(28px,3vw,38px)}
+.tools > p{color:var(--muted);margin-top:6px;max-width:62ch}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tool .th{display:flex;align-items:center;gap:10px}
+.tool .ti{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);font:700 13px var(--mono);color:var(--sage)}
+.tool h3{font-family:var(--body);font-size:16.5px;font-weight:800;line-height:1.25}
+.tool .role{font-size:13px;color:var(--accent);font-weight:700}
+.tool p{font-size:14.5px;color:var(--muted)}
+.tool .where{margin-top:auto;padding-top:6px;font:12.5px var(--mono);color:var(--soft)}
+@media (max-width:700px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+/* ---------- abertura ---------- */
+.hero{padding-block:clamp(44px,7vw,96px) clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(64px,9vw,128px);letter-spacing:-.02em;line-height:.95}
+.hero-sub{font-family:var(--display);font-size:clamp(26px,2.8vw,36px);line-height:1.2;margin-top:14px;max-width:24ch}
+.hero-sub em{color:var(--accent)}
+.hfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.hfacts div{border-top:2px solid var(--sage);padding-top:10px}
+.hfacts b{display:block;font:700 40px var(--display);line-height:1}
+.hfacts span{font-size:14px;color:var(--muted)}
+.timeline{list-style:none;margin:0;padding:0 0 0 26px;position:relative;display:grid;gap:18px}
+.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--sage),var(--accent))}
+.timeline li{position:relative;display:grid;gap:2px}
+.timeline li::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--sage)}
+.timeline li:last-child::before{border-color:var(--accent)}
+.timeline .ty{font:600 13px var(--mono);color:var(--sage)}
+.timeline b{font:700 26px var(--display);line-height:1.1}
+.timeline .tr{font-size:15px;color:var(--muted)}
+.why{padding-bottom:clamp(40px,6vw,80px)}
+.why-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px)}
+.why-in h2{font-size:clamp(30px,3.4vw,44px)}
+.why-in p{color:var(--muted);margin-top:10px}
+.before{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.before li{padding:12px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:15.5px}
+.before span{text-decoration:line-through;text-decoration-color:rgba(242,145,127,.8);text-decoration-thickness:2px}
+.after{background:var(--good-soft);border:1px solid rgba(134,214,169,.4);border-radius:14px;padding:18px}
+.after b{font:700 26px/1.15 var(--display);color:var(--good)}
+.after p{color:var(--ink);margin-top:8px}
+
+/* ---------- unidades ---------- */
+.ustep{min-height:78vh}
+.urole{font:italic 600 24px var(--display);color:var(--accent);margin-top:-8px}
+.probs{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.probs h3{font-family:var(--body);font-size:15px;font-weight:800;color:var(--bad);margin-bottom:8px}
+.probs ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:17px}
+.need{font-size:16px;color:var(--muted);border-left:3px solid var(--sage);padding-left:14px}
+.need b{color:var(--sage)}
+#rede .pauta{transform:rotate(-.5deg)}
+.map .mu{transition:opacity .4s}
+.map .mu.dim{opacity:.28}
+.map .halo{fill:none;stroke-width:2;stroke-dasharray:4 5;opacity:.9}
+.map .mu.focus .u-name{font-size:19px}
+.pnote{color:var(--muted);font-size:16px;border-left:3px solid var(--accent);padding-left:14px}
+
+/* ---------- mesa ---------- */
+.mesa{background:var(--bg2);border-block:1px solid var(--line);padding-block:clamp(40px,6vw,80px);position:relative;z-index:1}
+.mesa-h{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.mesa-h h2{font-size:clamp(40px,5vw,64px)}
+.mesa-h p{color:var(--muted);margin-top:8px;max-width:60ch}
+.simnote{font-size:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kpi .kl{font-size:13px;color:var(--muted);font-weight:700}
+.kpi b{font:700 28px var(--display);font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .kd{font:600 13px var(--mono);color:var(--soft)}
+.kpi .kd.up{color:var(--good)}.kpi .kd.down{color:var(--bad)}
+.kpi .kb{font-size:12.5px;color:var(--soft)}
+.mesa-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:16px;align-items:start}
+.board{position:relative;height:750px;border-radius:18px;border:1px solid var(--line);background:
+  radial-gradient(60% 50% at 40% 30%,rgba(143,196,166,.08),transparent 70%),
+  repeating-linear-gradient(0deg,transparent 0 63px,rgba(143,196,166,.06) 63px 64px),
+  repeating-linear-gradient(90deg,transparent 0 63px,rgba(143,196,166,.06) 63px 64px),var(--bg)}
+.board.armed{outline:2px dashed var(--accent);outline-offset:4px}
+.board-lines{position:absolute;inset:0;width:100%;height:100%}
+.board-lines path{fill:none;stroke:rgba(143,196,166,.3);stroke-width:1.5;stroke-dasharray:3 6;vector-effect:non-scaling-stroke}
+.ucard{position:absolute;width:31%;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.ucard[data-u="rn"]{left:1.5%;top:3%}
+.ucard[data-u="sbs"]{left:34.5%;top:1.5%}
+.ucard[data-u="jve"]{left:67.5%;top:10%}
+.ucard[data-u="jgs"]{left:34%;top:35%}
+.ucard[data-u="bnu"]{left:22%;top:67%}
+.ucard.over,.board.armed .ucard:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 10px 24px rgba(0,0,0,.25)}
+.ucard.hit{transform:scale(1.03);border-color:var(--good)}
+.ucard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ucard .uh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ucard .uh b{font:700 21px var(--display);line-height:1.1}
+.ust{font:700 11.5px var(--mono);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.ust.pos{background:var(--good-soft);color:var(--good)}.ust.neg{background:var(--bad-soft);color:var(--bad)}
+.ubig{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.ubig b{font:700 19px var(--mono);color:var(--ink)}
+.usm{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.usm b{font-family:var(--mono);color:var(--ink)}
+.usm b.pos{color:var(--good)}.usm b.neg{color:var(--bad)}
+.dolls{display:flex;gap:8px;flex-wrap:wrap}
+.dl{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700}
+.doll{width:22px;height:28px;flex:none}
+.doll.nova{filter:drop-shadow(0 0 4px rgba(236,140,99,.8))}
+.umeta{position:relative;height:20px;border-radius:6px;background:var(--bg2);overflow:hidden}
+.umeta span{position:absolute;inset:0 auto 0 0;background:rgba(134,214,169,.45);transition:width .6s}
+.umeta em{position:relative;font:600 12px var(--mono);font-style:normal;padding-left:8px;line-height:20px}
+.inv{font:600 12.5px var(--mono);color:var(--accent)}
+.ucard.closed{background:repeating-linear-gradient(-45deg,rgba(242,145,127,.07) 0 10px,transparent 10px 20px),var(--bg2);border-style:dashed;opacity:.85;cursor:not-allowed}
+.wreck{font:700 54px var(--display);color:var(--bad);text-align:center;line-height:1}
+.ucard .cl{font-size:13.5px;color:var(--muted);text-align:center}
+.toolbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;position:sticky;top:84px}
+.toolbox h3{font-family:var(--body);font-size:17px;font-weight:800}
+.toolbox h4{margin:6px 0 0;font-size:14px;color:var(--sage);font-weight:800}
+.tools-row{display:grid;gap:8px}
+.tool-item{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:58px;padding:10px 12px;border-radius:12px;background:var(--bg2);border:1.5px solid var(--line);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tool-item:hover{border-color:var(--sage)}
+.tool-item:active{cursor:grabbing}
+.tool-item.sel{border-color:var(--accent);background:var(--accent-soft)}
+.tool-item[disabled]{opacity:.4;cursor:not-allowed}
+.tool-item svg{flex:none;width:36px;height:36px}
+.tool-item .doll{width:30px;height:38px}
+.tool-item b{display:block;font-size:15px}
+.tool-item small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.tool-item{position:relative}
+.tool-item em{position:absolute;right:10px;top:8px;font:700 11.5px var(--mono);font-style:normal;color:var(--good);white-space:nowrap}
+.cands{display:grid;gap:8px}
+.tip{font-size:13.5px;color:var(--muted);min-height:2.6em}
+.logbox{border-top:1px solid var(--line);padding-top:8px}
+.logbox ol{margin:6px 0 0;padding-left:18px;display:grid;gap:5px;font-size:13.5px;max-height:180px;overflow:auto}
+.logbox li.empty{list-style:none;margin-left:-18px;color:var(--soft)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts .btn{min-height:44px;padding:8px 12px;font-size:15px;justify-content:center}
+.btn.finish{justify-content:center;width:100%}
+.dragghost{position:fixed;left:0;top:0;width:56px;height:56px;pointer-events:none;z-index:60;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.dragghost svg{width:56px;height:56px}
+body.dragging{cursor:grabbing;user-select:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--paper);color:var(--paper-ink);padding:12px 18px;border-radius:12px;font-weight:700;z-index:70;box-shadow:0 12px 30px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
+.premissas{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.premissas summary{cursor:pointer;padding:14px 18px;font-weight:800;min-height:48px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 18px 18px}
+.pgrid div{background:var(--bg2);border-radius:12px;padding:12px 14px}
+.pgrid h4{margin:0 0 4px;font-size:14px;color:var(--sage)}
+.pgrid p{font-size:14px;color:var(--muted)}
+
+/* janela */
+.modal{position:fixed;inset:0;background:rgba(5,15,12,.72);display:grid;place-items:center;z-index:80;padding:16px}
+.modal-in{background:var(--paper);color:var(--paper-ink);border-radius:18px;padding:24px;width:min(640px,100%);display:grid;gap:12px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.modal-in h3{font-size:30px}
+.modal-in p{font-size:15px;color:#4C5E55}
+.mopts{display:grid;gap:8px}
+.mopt{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid #D6CDBB;background:#FBF8F1;cursor:pointer;color:var(--paper-ink);min-height:60px}
+.mopt:hover,.mopt:focus-visible{border-color:#B4532A}
+.mopt.bad{border-color:#E39A83;background:#FBEDE6}
+.mopt .doll{width:28px;height:36px}
+.mn b{display:block;font-size:16px}
+.mn small{display:block;font-size:12.5px;color:#5B6B63}
+.ms{text-align:right}
+.ms b{display:block;font:700 18px var(--mono)}
+.ms small{display:block;font-size:11.5px;color:#5B6B63;max-width:9em}
+.mx{font:700 12px var(--mono);color:#B4532A;border:1.5px solid #B4532A;border-radius:999px;padding:3px 9px}
+.mopt.extra{grid-template-columns:auto minmax(0,1fr)}
+.plus{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1F2E28;color:#F4EFE4;font-weight:900}
+.modal .btn.ghost{color:var(--paper-ink);border-color:#CFC6B4;justify-self:end}
+
+/* ata gerada */
+.ata h3{font-size:28px;margin-top:26px;margin-bottom:10px}
+.ata-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.ata-top div{border-top:2px solid var(--paper-ink);padding-top:10px}
+.ata-top b{display:block;font:700 40px var(--display);line-height:1}
+.ata-top span{font-size:14px;color:#5B6B63}
+.ata-log{margin:0;padding-left:22px;display:grid;gap:6px;font-size:16px}
+.nolog{color:#5B6B63}
+.ata-t{border-collapse:collapse;width:100%;font-size:15.5px}
+.ata-t th,.ata-t td{padding:9px 10px;border-bottom:1px solid #D6CDBB;text-align:left}
+.ata-t th{font-size:13px;color:#5B6B63}
+.ata-t .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ata-t td.up{color:#1F6B47;font-weight:700}.ata-t td.down{color:#B4532A;font-weight:700}
+.ata-rec{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ata-rec li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:12px;background:#EFE8DA}
+.ata-rec .ri{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff}
+.ata-rec .ok .ri{background:#2F7D57}.ata-rec .no .ri{background:#C0553A}.ata-rec .warn .ri{background:#B8862B}
+.ata-rec b{font-size:16px}
+.ata-rec p{font-size:15px;color:#4C5E55;margin-top:2px}
+.btn.ghost.dark{color:var(--paper-ink);border-color:#B9AF9B}
+
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mesa-grid{grid-template-columns:minmax(0,1fr)}
+  .toolbox{position:relative;top:0}
+}
+@media (max-width:1000px){
+  .hero,.why-in,.mesa-h{grid-template-columns:minmax(0,1fr)}
+  .ustep{min-height:auto}
+  .board{height:auto;display:grid;gap:10px;padding:10px}
+  .board-lines{display:none}
+  .ucard{position:relative;left:auto!important;top:auto!important;width:auto}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .hfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ata-top{grid-template-columns:minmax(0,1fr)}
+  .mopt{grid-template-columns:auto minmax(0,1fr) auto}
+  .mopt .ms:nth-of-type(2),.mopt .mx{display:none}
+}
+
+@media (max-width:1000px){
+  .cover,.stage{grid-template-columns:minmax(0,1fr)}
+  .mapcol{position:relative;top:0}
+  .step{min-height:auto}
+  .devhead{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .opts,.myths,.qgrid,.atagrid,.two,.explain,.notes{grid-template-columns:minmax(0,1fr)}
+  .acid,.kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .item summary{grid-template-columns:auto minmax(0,1fr)}
+  .item .no,.item .arq{display:none}
+  .score .chip span{display:none}
+}
+
+/* ---------- a solução: o banco ---------- */
+.sol{position:relative;z-index:1;padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line);background:linear-gradient(var(--bg2),var(--bg) 380px)}
+.sol-h{font-size:clamp(40px,5.2vw,68px);max-width:20ch}
+.sol-lede{font-size:19px;color:var(--muted);max-width:64ch;margin-top:14px}
+.sol-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.sol-stats div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sol-stats b{display:block;font:700 clamp(32px,3.4vw,44px) var(--display);line-height:1;color:var(--ink)}
+.sol-stats span{font-size:14.5px;color:var(--muted)}
+.sol-block{margin-top:clamp(40px,5vw,64px)}
+.sol-t{font-size:clamp(30px,3.2vw,42px)}
+.sol-s{color:var(--muted);font-size:17px;margin-top:6px;max-width:70ch}
+.src{font:12.5px var(--mono);color:var(--soft)}
+
+.offer{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;margin-top:18px}
+.ocard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ohead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ohead h4{margin:0;font:700 26px var(--display)}
+.erow{display:grid;grid-template-columns:8.5em auto minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.erow:first-child{border-top:0}
+.erow b{font-size:17px}
+.lvl{font:600 12px var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.lvl.iniciante{background:var(--good-soft);color:var(--good)}
+.lvl.intermediario{background:rgba(243,201,122,.15);color:#F3C97A}
+.lvl.avancado{background:var(--bad-soft);color:var(--bad)}
+.etr{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
+.etr i{display:block;height:100%;background:var(--sage);border-radius:5px}
+.erow .n{text-align:right;font:600 14px var(--mono);color:var(--muted);white-space:nowrap}
+.ptab{border-collapse:collapse;width:100%;font-size:16px}
+.ptab th{font-size:13px;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-weight:700}
+.ptab td{padding:10px;border-bottom:1px solid var(--line)}
+.ptab tr:last-child td{border-bottom:0}
+.ptab .r{text-align:right;font-family:var(--mono);white-space:nowrap}
+.ptab td b{font-size:16.5px}
+
+.utabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.utab{background:var(--panel);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:800;font-size:15.5px;cursor:pointer}
+.utab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.upanel{margin-top:14px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.uinfo h4{margin:0;font:700 34px var(--display)}
+.uinfo .addr{color:var(--muted);font-size:15.5px;margin-top:6px}
+.uinfo .kv2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.uinfo .kv2 div{background:var(--bg2);border-radius:10px;padding:10px 12px}
+.uinfo .kv2 b{display:block;font:700 24px var(--display)}
+.uinfo .kv2 span{font-size:13px;color:var(--muted)}
+.uinfo h5{margin:16px 0 8px;font-size:14px;color:var(--sage);font-weight:800}
+.uinstr{display:grid;gap:8px}
+.uinstr div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg2);border-radius:10px;padding:8px 12px}
+.uinstr .doll{width:26px;height:33px}
+.uinstr b{font-size:16px}
+.uinstr small{display:block;font-size:13px;color:var(--muted)}
+.uinstr em{font:700 14px var(--mono);font-style:normal;color:var(--ink);white-space:nowrap}
+.week{overflow-x:auto}
+.week table{border-collapse:separate;border-spacing:4px;width:100%;min-width:560px}
+.week th{font-size:13.5px;color:var(--muted);font-weight:800;padding:4px}
+.week th.h{text-align:right;font:600 13.5px var(--mono);color:var(--soft);white-space:nowrap;width:4.2em}
+.week td{height:58px;border-radius:10px;background:var(--bg2);padding:6px 8px;vertical-align:top}
+.week td.on{background:color-mix(in srgb,var(--c) 26%,var(--bg2));border-left:4px solid var(--c)}
+.week td b{display:block;font-size:14px}
+.week td small{display:block;font-size:12.5px;color:var(--muted)}
+
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:18px}
+.icard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.icard .ih{display:flex;gap:12px;align-items:center}
+.icard .doll{width:36px;height:46px}
+.icard h4{margin:0;font:700 24px var(--display);line-height:1.1}
+.icard .reg{font:12.5px var(--mono);color:var(--soft)}
+.icard p{font-size:15px;color:var(--muted)}
+.icard .tags{display:flex;flex-wrap:wrap;gap:6px}
+.icard .tags span{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg2)}
+.icard .tags .also{background:var(--accent-soft);color:var(--accent)}
+.icard .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto}
+.icard .nums div{background:var(--bg2);border-radius:10px;padding:8px 10px}
+.icard .nums b{display:block;font:700 20px var(--mono)}
+.icard .nums b.low{color:var(--bad)}
+.icard .nums span{font-size:12.5px;color:var(--muted)}
+
+.sol .legend2{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin:14px 0}
+.sol .legend2 span{display:inline-flex;align-items:center;gap:6px}
+.optd{font:italic 13px var(--mono)}
+.bd{display:inline-block;font:700 10px var(--mono);letter-spacing:.03em;padding:1px 5px;border-radius:4px;margin-left:5px;vertical-align:1px}
+.legend2 .bd{margin-left:0}
+.b-pk{background:var(--accent);color:var(--accent-ink)}
+.b-fk{background:rgba(156,211,242,.18);color:#9CD3F2}
+.b-uq{background:var(--good-soft);color:var(--good)}
+.b-ck{background:rgba(243,201,122,.15);color:#F3C97A}
+.schema{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.sgrp{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sgrp > p{font-weight:800;color:var(--sage);font-size:15px}
+.tcard{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;cursor:pointer;transition:opacity .25s,border-color .25s,box-shadow .25s}
+.tcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tcard header{padding:10px 12px;background:var(--panel2);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tcard .tn{font:700 15.5px var(--mono)}
+.tcard .tm{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.tcard .td{padding:8px 12px 0;font-size:13.5px;color:var(--muted)}
+.tcard .tag{display:inline-block;margin:6px 12px 0;font:700 11px var(--mono);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 7px}
+.tcard .cols{padding:6px 0 8px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:4px 12px;align-items:center}
+.crow .cn{font:500 13.5px var(--mono);overflow-wrap:anywhere}
+.crow .ct{font:12px var(--mono);color:var(--soft);white-space:nowrap}
+.crow.opt .cn{font-style:italic;color:var(--muted);font-weight:400}
+.tcard.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.tcard.sel header{background:var(--accent);color:var(--accent-ink)}
+.tcard.sel .tm{color:var(--accent-ink)}
+.tcard.link{border-color:#9CD3F2;box-shadow:0 0 0 1px #9CD3F2}
+.tcard.dim{opacity:.32}
+.relbox{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.relhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.relhead h4{margin:0;font:700 24px var(--display)}
+.chip-btn{background:var(--panel);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;cursor:pointer}
+.rels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+.rrow{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rrow .rl{font:600 14px var(--mono)}
+.card11,.card1n,.cardnm{font:700 12px var(--mono);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.card1n{border:1px solid var(--line);color:var(--muted)}
+.card11{background:rgba(156,211,242,.18);color:#9CD3F2}
+.cardnm{background:var(--accent);color:var(--accent-ink)}
+.rrow .rt{font-size:14.5px;color:var(--muted)}
+.rrow .rt small{display:block;font:12px var(--mono);color:var(--soft)}
+.paths{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
+.path{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.path span{font:700 17px var(--mono);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.path i{font-style:normal;color:var(--accent);font-weight:900;font-size:20px}
+.path p{flex-basis:100%;color:var(--muted);font-size:16px;margin-top:4px}
+@media (max-width:1100px){.schema{grid-template-columns:repeat(2,minmax(0,1fr))}.upanel,.offer{grid-template-columns:minmax(0,1fr)}.sol-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.schema,.rels,.paths{grid-template-columns:minmax(0,1fr)}.sol-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.erow{grid-template-columns:7em auto minmax(0,1fr)}.erow .n{grid-column:1/-1;text-align:left}.rrow{grid-template-columns:auto auto auto}.rrow .rt{grid-column:1/-1}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 46 46" aria-hidden="true"><g fill="none" stroke="#EC8C63" stroke-width="2"><ellipse cx="23" cy="18" rx="5.5" ry="12"/><ellipse cx="23" cy="18" rx="5.5" ry="12" transform="rotate(-38 23 30)"/><ellipse cx="23" cy="18" rx="5.5" ry="12" transform="rotate(38 23 30)"/></g><line x1="8" y1="38" x2="38" y2="38" stroke="#8FC4A6" stroke-width="2"/></svg>
+      Lótus Yoga
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Seções">
+      <button class="tab" role="tab" id="t-reuniao" data-v="reuniao">Reunião do conselho</button>
+      <button class="tab" role="tab" id="t-dev" data-v="desenvolvimento">Desenvolvimento</button>
+    </nav>
+    <div class="score" aria-live="polite">
+      <span class="chip c-council"><span>Palpites do conselho</span><b id="sc-c">0/3</b></span>
+      <span class="chip c-data"><span>Respostas dos dados</span><b id="sc-d">0/3</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ======================================================= REUNIÃO -->
+<div id="v-reuniao">
+
+  <!-- ===== ABERTURA ===== -->
+  <section class="wrap hero">
+    <div class="hero-txt">
+      <p class="kicker">Estudo de caso · projeto final de Banco de Dados</p>
+      <h1>Lótus Yoga</h1>
+      <p class="hero-sub">Uma franquia de yoga que nasceu numa sala em São Bento do Sul e chegou a <em>5 cidades em 3 anos</em>.</p>
+      <p class="lede">O aluno compra um plano e pratica em qualquer unidade da rede. Hatha, Vinyasa, Yin, Ashtanga e Restaurativa, de manhã cedo até a noite. Cada cidade ganhou um jeito próprio, e um público próprio.</p>
+      <div class="hfacts">
+        <div><b>5</b><span>unidades no norte de SC</span></div>
+        <div><b>7</b><span>instrutoras</span></div>
+        <div><b>39</b><span>turmas por semana</span></div>
+        <div><b>1</b><span>plano que vale na rede toda</span></div>
+      </div>
+    </div>
+    <ol class="timeline" aria-label="Linha do tempo das aberturas">
+      <li><span class="ty">mar 2023</span><b>São Bento do Sul</b><span class="tr">a primeira sala, a matriz</span></li>
+      <li><span class="ty">fev 2024</span><b>Rio Negrinho</b><span class="tr">a vizinha da matriz</span></li>
+      <li><span class="ty">ago 2024</span><b>Jaraguá do Sul</b><span class="tr">o público da indústria</span></li>
+      <li><span class="ty">abr 2025</span><b>Joinville</b><span class="tr">a maior, com café natural</span></li>
+      <li><span class="ty">mar 2026</span><b>Blumenau</b><span class="tr">a mais nova, ainda em teste</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap why">
+    <div class="why-in">
+      <div>
+        <h2>A rede cresceu. A organização ficou para trás.</h2>
+        <p>Com uma unidade, caderno e planilha davam conta. Com cinco, cada cidade tinha a sua versão da verdade, e nenhuma pergunta sobre a rede inteira tinha resposta rápida.</p>
+      </div>
+      <ul class="before">
+        <li><span>Presença anotada em caderno na recepção</span></li>
+        <li><span>Uma planilha por unidade, cada uma num formato</span></li>
+        <li><span>Reservas e avisos em grupos de WhatsApp</span></li>
+        <li><span>Pagamento das instrutoras somado à mão</span></li>
+      </ul>
+      <div class="after">
+        <b>A solução: um único banco de dados</b>
+        <p><span class="mono">lotus_yoga</span> no MySQL, com 12 tabelas e 52.124 registros, que reúne a rede inteira num lugar só.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UNIDADES + MAPA + PAUTAS ===== -->
+
+  <!-- ===== A SOLUÇÃO: O BANCO ===== -->
+  <section class="sol" id="solucao">
+    <div class="wrap">
+      <p class="kicker">A solução</p>
+      <h2 class="sol-h">Um único banco de dados para a rede inteira</h2>
+      <p class="sol-lede">Para acabar com a desordem, criei o banco <span class="mono">lotus_yoga</span> no MySQL. Tudo o que antes estava espalhado em cadernos, planilhas e grupos de WhatsApp agora vive em tabelas ligadas entre si. Tudo o que aparece nesta seção vem direto dele.</p>
+      <div class="sol-stats" id="sol-stats"></div>
+
+      <div class="sol-block">
+        <h3 class="sol-t">O que a rede oferece</h3>
+        <p class="sol-s">Os estilos de aula e os planos que o aluno pode contratar. Um plano vale em qualquer unidade.</p>
+        <div class="offer">
+          <div class="ocard">
+            <div class="ohead"><h4>Estilos de yoga</h4><span class="src">tabela estilo · 5 linhas</span></div>
+            <div id="sol-estilos"></div>
+          </div>
+          <div class="ocard">
+            <div class="ohead"><h4>Planos</h4><span class="src">tabela plano · 4 linhas</span></div>
+            <div class="tbl"><table class="ptab"><thead><tr><th>Plano</th><th class="r">Preço/mês</th><th class="r">Aulas/mês</th><th class="r">Duração</th><th class="r">Alunos hoje</th></tr></thead><tbody id="sol-planos"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sol-block">
+        <h3 class="sol-t">Quem dá as aulas, e onde</h3>
+        <p class="sol-s">A grade de cada unidade, montada a partir das tabelas <span class="mono">turma</span>, <span class="mono">estilo</span>, <span class="mono">instrutora</span> e <span class="mono">unidade</span>. Escolha uma unidade.</p>
+        <div class="utabs" id="sol-utabs" role="tablist" aria-label="Unidades"></div>
+        <div class="upanel" id="sol-upanel"></div>
+      </div>
+
+      <div class="sol-block">
+        <h3 class="sol-t">As 7 instrutoras</h3>
+        <p class="sol-s">Cada instrutora é uma <span class="mono">pessoa</span> com dados de <span class="mono">instrutora</span>. A nota média vem das avaliações dos alunos na tabela <span class="mono">checkin</span>.</p>
+        <div class="igrid" id="sol-instr"></div>
+      </div>
+
+      <div class="sol-block">
+        <h3 class="sol-t">As 12 tabelas do banco</h3>
+        <p class="sol-s">Todas as colunas, com o tipo de dado e as chaves. Clique numa tabela para ver com quais outras ela se liga.</p>
+        <div class="legend2" aria-hidden="true">
+          <span><b class="bd b-pk">PK</b>chave primária</span>
+          <span><b class="bd b-fk">FK</b>chave estrangeira</span>
+          <span><b class="bd b-uq">UQ</b>valor único</span>
+          <span><b class="bd b-ck">CK</b>regra CHECK</span>
+          <span><i class="optd">coluna</i>opcional (aceita NULL)</span>
+        </div>
+        <div class="schema" id="sol-schema"></div>
+        <div class="relbox">
+          <div class="relhead"><h4 id="sol-rel-t">Como as tabelas se ligam</h4><button type="button" class="chip-btn" id="sol-rel-clear" hidden>Mostrar todas</button></div>
+          <div class="rels" id="sol-rels"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap stage" id="palco">
+    <aside class="mapcol">
+      <div class="mapcard">
+        <h2 id="map-title">Mapa da rede</h2>
+        <p class="sub" id="map-sub">Role a página para conhecer cada unidade.</p>
+        <div class="mapbox">
+          <svg class="map" id="map" viewBox="0 0 600 520" role="img" aria-label="Mapa das 5 unidades da rede Lótus Yoga"></svg>
+          <div class="fogveil" aria-hidden="true"></div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:#7FA595"></i>sem diagnóstico</span>
+          <span><i style="background:#F2917F"></i>problema confirmado pelos dados</span>
+        </div>
+        <div class="money" id="money" hidden>
+          <small>Dinheiro em jogo em Joinville (estimativa)</small>
+          <b id="money-v">R$ 0</b><small>por mês, se Joinville segurasse os alunos como São Bento do Sul</small>
+        </div>
+      </div>
+    </aside>
+
+    <div class="steps">
+
+      <article class="step ustep" data-unit="sbs">
+        <span class="step-n"><i>1</i>Unidade 1 de 5 · desde março de 2023</span>
+        <h2>São Bento do Sul</h2>
+        <p class="urole">A matriz</p>
+        <p class="ctx">A primeira sala da rede, aberta pela fundadora. Tem um público fiel, que acompanha a Lótus desde o começo, e as turmas de Hatha da manhã são a cara da unidade.</p>
+        <div class="probs"><h3>O que ela enfrenta</h3><ul>
+          <li>As turmas das 7h vivem cheias, e ninguém sabe se vale abrir mais uma.</li>
+          <li>Parte dos alunos também faz aula em Rio Negrinho.</li>
+        </ul></div>
+        <p class="need"><b>O que o banco precisa responder:</b> qual é a ocupação real de cada turma.</p>
+      </article>
+
+      <article class="step ustep" data-unit="rn">
+        <span class="step-n"><i>2</i>Unidade 2 de 5 · desde fevereiro de 2024</span>
+        <h2>Rio Negrinho</h2>
+        <p class="urole">A vizinha</p>
+        <p class="ctx">Uma unidade pequena, perto da matriz. Muitos alunos moram numa das duas cidades e trabalham na outra.</p>
+        <div class="probs"><h3>O que ela enfrenta</h3><ul>
+          <li>Os alunos fazem aula nas duas unidades, e cada uma conta o aluno como seu.</li>
+          <li>A mensalidade fica toda na unidade da matrícula, mesmo quando a aula é na outra.</li>
+        </ul></div>
+        <p class="need"><b>O que o banco precisa responder:</b> onde cada aluno praticou de fato.</p>
+      </article>
+
+      <article class="step ustep" data-unit="jgs">
+        <span class="step-n"><i>3</i>Unidade 3 de 5 · desde agosto de 2024</span>
+        <h2>Jaraguá do Sul</h2>
+        <p class="urole">O público da indústria</p>
+        <p class="ctx">Alunos jovens, que saem do expediente e vêm direto para o tapete. A unidade divide instrutoras com Joinville.</p>
+        <div class="probs"><h3>O que ela enfrenta</h3><ul>
+          <li>Às 18h falta tapete; de manhã e no almoço sobra sala.</li>
+          <li>Uma instrutora já foi escalada em Jaraguá e em Joinville no mesmo horário.</li>
+        </ul></div>
+        <p class="need"><b>O que o banco precisa garantir:</b> que nenhuma instrutora esteja em dois lugares ao mesmo tempo.</p>
+      </article>
+
+      <article class="step ustep" data-unit="jve">
+        <span class="step-n"><i>4</i>Unidade 4 de 5 · desde abril de 2025</span>
+        <h2>Joinville</h2>
+        <p class="urole">O carro-chefe</p>
+        <p class="ctx">A maior e mais cara da rede, com café natural junto. Fatura mais que todas as outras.</p>
+        <div class="probs"><h3>O que ela enfrenta</h3><ul>
+          <li>Entra muita gente nova, mas a recepção quase não vê os mesmos rostos.</li>
+          <li>Ninguém sabe quantos alunos ficam e quantos vão embora, nem por quê.</li>
+        </ul></div>
+        <p class="need"><b>O que o banco precisa responder:</b> quem entra, quem sai e quando.</p>
+      </article>
+
+      <article class="step ustep" data-unit="bnu">
+        <span class="step-n"><i>5</i>Unidade 5 de 5 · desde março de 2026</span>
+        <h2>Blumenau</h2>
+        <p class="urole">A mais nova</p>
+        <p class="ctx">Aberta há poucos meses, ainda está conquistando a cidade.</p>
+        <div class="probs"><h3>O que ela enfrenta</h3><ul>
+          <li>Ainda não se pagou.</li>
+          <li>A rede precisa decidir: manter, mudar de endereço ou fechar.</li>
+        </ul></div>
+        <p class="need"><b>O que o banco precisa responder:</b> se Blumenau está indo pior ou melhor que as outras no mesmo tempo de vida.</p>
+      </article>
+
+      <article class="step" id="rede" data-unit="all">
+        <span class="step-n"><i>★</i>A rede inteira</span>
+        <h2>Senhores sócios, a reunião vai começar.</h2>
+        <p class="ctx">Hoje vocês são o <strong>conselho da Lótus Yoga</strong>. Em cada pauta, <strong>façam o seu palpite primeiro</strong>, levantando a mão. Depois, o banco de dados responde. No fim, a mesa do conselho é de vocês: fechar, contratar ou investir.</p>
+        <div class="pauta">
+          <h2>Pauta</h2>
+          <ol>
+            <li>Joinville: a maior unidade está saudável?</li>
+            <li>Joinville: por que os alunos vão embora?</li>
+            <li>Blumenau: quanto falta para ela dar certo?</li>
+            <li>Mesa do conselho: as decisões</li>
+          </ol>
+          <small>Votação por mão levantada. A fundadora registra o voto da maioria.</small>
+        </div>
+      </article>
+
+      <article class="step" id="caminho" data-unit="all">
+        <span class="step-n"><i>★</i>Como o banco responde</span>
+        <h2>O caminho que responde às perguntas</h2>
+        <p class="ctx">Quase todas as análises desta reunião seguem uma destas duas trilhas de tabelas.</p>
+        <div class="paths">
+          <div class="path"><span>checkin</span><i>→</i><span>turma</span><i>→</i><span>unidade</span><p>Onde e com quem o aluno praticou de fato. Responde à ocupação, às notas das instrutoras e ao aluno que “viaja”.</p></div>
+          <div class="path"><span>aluno</span><i>→</i><span>assinatura</span><i>→</i><span>pagamento</span><p>Quando o aluno entrou, quando saiu e quanto pagou. Responde à retenção e à receita de cada unidade.</p></div>
+      </article>
+
+      <article class="step" id="d1" data-unit="pauta">
+        <span class="step-n"><i>1</i>Pauta 1 · Joinville</span>
+        <h2>A maior unidade da rede está saudável?</h2>
+        <p class="ctx">Joinville tem <strong>76 alunos ativos</strong>, o maior número da rede, e a maior receita mensal. Mas a recepção diz que quase não vê os mesmos rostos.</p>
+        <div class="ask">
+          <h3>Dos alunos que já passaram por Joinville, que parte cancelou?</h3>
+          <p class="hint">Levantem a mão. Clique na opção mais votada.</p>
+          <div class="opts" data-d="d1">
+            <button class="opt" data-o="A"><span class="l">A</span>Cerca de 25%</button>
+            <button class="opt" data-o="B"><span class="l">B</span>Cerca de 50%</button>
+            <button class="opt" data-o="C"><span class="l">C</span>Cerca de 75%</button>
+            <button class="opt" data-o="D"><span class="l">D</span>Quase ninguém cancela</button>
+          </div>
+          <div class="revealbar"><button class="btn" data-reveal="d1" disabled>Consultar o banco</button><span class="verdict" id="vd-d1"></span></div>
+        </div>
+        <div class="reveal" id="r-d1" hidden>
+          <div class="codebox">
+            <div class="codehead"><span>Pergunta 11 · taxa de cancelamento por unidade</span><span class="feat"><span>JOIN</span><span>GROUP BY</span><span>COUNT(DISTINCT CASE)</span></span><button class="copy" data-copy="q11">Copiar SQL</button></div>
+            <pre data-code="q11"></pre>
+          </div>
+          <div class="result">
+            <h4>Resultado: alunos que cancelaram, por unidade</h4>
+            <div class="bars" id="bars-d1"></div>
+          </div>
+          <div class="fact"><span class="ic">!</span><p>Joinville perde 3 de cada 4 alunos.<span>É a maior unidade, mas a única que encolheu em 6 meses (de 81 para 76 ativos), e 145 dos 258 cancelamentos acontecem nos 3 primeiros meses.</span></p></div>
+        </div>
+      </article>
+
+      <article class="step" id="d2" data-unit="pauta">
+        <span class="step-n"><i>2</i>Pauta 2 · Joinville</span>
+        <h2>Por que os alunos vão embora?</h2>
+        <p class="ctx">O conselho já sabe <strong>quanto</strong> Joinville perde. Agora o conselho precisa saber <strong>por quê</strong>, antes de gastar dinheiro com a solução errada.</p>
+        <div class="ask">
+          <h3>Qual é a causa mais provável?</h3>
+          <p class="hint">Levantem a mão. Clique na opção mais votada.</p>
+          <div class="opts" data-d="d2">
+            <button class="opt" data-o="A"><span class="l">A</span>O preço é alto demais</button>
+            <button class="opt" data-o="B"><span class="l">B</span>As turmas vivem lotadas</button>
+            <button class="opt" data-o="C"><span class="l">C</span>A qualidade das aulas</button>
+            <button class="opt" data-o="D"><span class="l">D</span>A concorrência da cidade</button>
+          </div>
+          <div class="revealbar"><button class="btn" data-reveal="d2" disabled>Consultar o banco</button><span class="verdict" id="vd-d2"></span></div>
+        </div>
+        <div class="reveal" id="r-d2" hidden>
+          <div class="codebox">
+            <div class="codehead"><span>Pergunta 18 · nota média de cada instrutora</span><span class="feat"><span>JOIN</span><span>GROUP BY</span><span>HAVING</span></span><button class="copy" data-copy="q18">Copiar SQL</button></div>
+            <pre data-code="q18"></pre>
+          </div>
+          <div class="result">
+            <h4>Resultado: nota média das aulas (1 a 5), só quem tem 100 avaliações ou mais</h4>
+            <div class="bars" id="bars-d2"></div>
+          </div>
+          <div class="myths">
+            <div class="myth no"><div class="h">Preço alto<em>derrubado</em></div><p>Joinville tem o <b>menor</b> valor pago por aluno da rede: R$ 225,58 por mês, contra R$ 258,31 em São Bento do Sul. <span class="mono">(pergunta 26)</span></p></div>
+            <div class="myth no"><div class="h">Turmas lotadas<em>derrubado</em></div><p>As aulas lotadas têm a <b>maior</b> nota da rede (4,47); as vazias ficam com 4,27. <span class="mono">(pergunta 20)</span></p></div>
+            <div class="myth na"><div class="h">Concorrência<em>sem dados</em></div><p>O banco não guarda nada sobre outras academias: essa hipótese não pode ser testada com SQL.</p></div>
+            <div class="myth yes"><div class="h">Qualidade das aulas<em>confirmado</em></div><p>A Fernanda dá <b>todas</b> as suas aulas em Joinville, tem nota 3,37 e <b>76% dos alunos dela cancelaram</b>. <span class="mono">(perguntas 18 e 14)</span></p></div>
+          </div>
+          <div class="fact"><span class="ic">!</span><p>O problema de Joinville é retenção, e a retenção está ligada à qualidade das aulas.<span>Não adianta baixar preço nem abrir turma: o conselho precisa olhar para quem dá as aulas.</span></p></div>
+        </div>
+      </article>
+
+      <article class="step" id="d3" data-unit="pauta">
+        <span class="step-n"><i>3</i>Pauta 3 · Blumenau</span>
+        <h2>Quanto falta para Blumenau dar certo?</h2>
+        <p class="ctx">Blumenau abriu em março de 2026 e tem <strong>14 alunos pagantes</strong>. Em outubro faturou R$ 3.196, a menor receita da rede.</p>
+        <div class="ask">
+          <h3>Quantos alunos pagantes Blumenau precisaria para faturar a média das 5 unidades?</h3>
+          <p class="hint">Levantem a mão. Clique na opção mais votada.</p>
+          <div class="opts" data-d="d3">
+            <button class="opt" data-o="A"><span class="l">A</span>Cerca de 20</button>
+            <button class="opt" data-o="B"><span class="l">B</span>Cerca de 30</button>
+            <button class="opt" data-o="C"><span class="l">C</span>Cerca de 50</button>
+            <button class="opt" data-o="D"><span class="l">D</span>Mais de 80</button>
+          </div>
+          <div class="revealbar"><button class="btn" data-reveal="d3" disabled>Consultar o banco</button><span class="verdict" id="vd-d3"></span></div>
+        </div>
+        <div class="reveal" id="r-d3" hidden>
+          <div class="codebox">
+            <div class="codehead"><span>Pergunta 17 · quantos alunos Blumenau precisa</span><span class="feat"><span>subconsulta no FROM</span><span>SUM CASE</span><span>CEIL</span></span><button class="copy" data-copy="q17">Copiar SQL</button></div>
+            <pre data-code="q17"></pre>
+          </div>
+          <div class="result">
+            <h4>Resultado: outubro de 2026</h4>
+            <div class="gauge">
+              <div class="track"><div class="now" id="g-now">14 alunos</div><div class="goal" style="left:calc(49 / 60 * 100%)"></div></div>
+              <div class="lbls"><span>0</span><span>meta: 49 alunos pagantes</span><span>60</span></div>
+            </div>
+            <div class="kv">
+              <div><b>R$ 11.177</b><span>receita média da rede</span></div>
+              <div><b>R$ 228,29</b><span>valor médio por aluno em Blumenau</span></div>
+              <div><b>49</b><span>alunos necessários</span></div>
+              <div><b>+35</b><span>alunos que faltam</span></div>
+            </div>
+          </div>
+          <p class="pnote">A decisão sobre Blumenau fica para a mesa do conselho, logo a seguir.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== MESA DO CONSELHO ===== -->
+  <section class="mesa" id="mesa">
+    <div class="wrap">
+      <div class="mesa-h">
+        <div>
+          <p class="kicker">Pauta 4 · a mesa é de vocês</p>
+          <h2>Mesa do conselho</h2>
+          <p>Arrastem as ferramentas até as unidades, ou cliquem na ferramenta e depois na unidade. Cada decisão muda os números da rede na hora.</p>
+        </div>
+        <p class="simnote">Os números partem dos dados reais do banco (outubro de 2026). Custos e efeitos das decisões são simulados: veja as premissas no fim da mesa.</p>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="mesa-grid">
+        <div class="board" id="board" aria-label="Unidades da rede">
+          <svg class="board-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M50 13 Q 33 8 17 15"/><path d="M50 13 Q 68 10 83 22"/><path d="M50 13 Q 52 30 49 48"/><path d="M49 48 Q 42 62 37 78"/><path d="M49 48 Q 68 40 83 22"/>
+          </svg>
+        </div>
+        <aside class="toolbox">
+          <h3>Ferramentas</h3>
+          <div class="tools-row">
+            <button type="button" class="tool-item" data-tool="close" id="tool-close">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="2" x2="20" y2="14" stroke="#A7C1B4" stroke-width="2" stroke-dasharray="2 2"/><circle cx="20" cy="25" r="11" fill="#3A4A44" stroke="#F2917F" stroke-width="2.5"/><path d="M15 20l10 10M25 20l-10 10" stroke="#F2917F" stroke-width="2.8" stroke-linecap="round"/></svg>
+              <span><b>Fechar unidade</b><small>custa R$ 5 mil do orçamento</small></span>
+            </button>
+            <button type="button" class="tool-item" data-tool="invest" id="tool-invest">
+              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 17h26l-3 19H10z" fill="#8FC4A6"/><path d="M7 17h26" stroke="#0D241E" stroke-width="1.5"/><ellipse cx="14" cy="14" rx="6" ry="3" fill="#F3C97A" stroke="#B8862B" stroke-width="1.4"/><ellipse cx="25" cy="11" rx="6" ry="3" fill="#F3C97A" stroke="#B8862B" stroke-width="1.4"/><ellipse cx="20" cy="15" rx="6" ry="3" fill="#F7D98F" stroke="#B8862B" stroke-width="1.4"/><text x="20" y="31" text-anchor="middle" font-size="9" font-weight="800" fill="#0D241E" font-family="sans-serif">R$</text></svg>
+              <span><b>Investir R$ 5 mil</b><small id="coins-left">em captação de alunos</small></span>
+            </button>
+          </div>
+          <h4>Candidatas a instrutora</h4>
+          <div class="cands" id="cands"></div>
+          <p class="tip" id="tip" aria-live="polite">Arraste uma ferramenta até uma unidade.</p>
+          <div class="logbox"><h4>O que o conselho fez</h4><ol id="log"><li class="empty">Nenhuma decisão ainda.</li></ol></div>
+          <div class="acts">
+            <button type="button" class="btn ghost" id="undo">Desfazer</button>
+            <button type="button" class="btn ghost" id="reset">Recomeçar</button>
+          </div>
+          <button type="button" class="btn finish" id="finish">Encerrar reunião</button>
+        </aside>
+      </div>
+      <details class="premissas">
+        <summary>Premissas do simulador</summary>
+        <div class="pgrid">
+          <div><h4>Ponto de partida</h4><p>Alunos ativos, receita de outubro, taxa de cancelamento e nota das aulas vêm das consultas do banco <span class="mono">lotus_yoga</span>. Custos fixos mensais são simulados: São Bento do Sul R$ 11 mil, Rio Negrinho R$ 5,2 mil, Jaraguá do Sul R$ 8,5 mil, Joinville R$ 15 mil, Blumenau R$ 6,5 mil.</p></div>
+          <div><h4>Trocar uma instrutora</h4><p>A demitida sai da rede, e a nova assume todas as turmas dela. A nota da unidade muda conforme a parte das aulas que ela dava. Cada ponto a mais de nota reduz o cancelamento em cerca de 20 pontos percentuais, e os alunos que deixam de cancelar viram receita. Projeção de 12 meses.</p></div>
+          <div><h4>Contratar a mais</h4><p>Ninguém sai: a nova instrutora assume 20% das aulas da unidade e custa R$ 3 mil por mês.</p></div>
+          <div><h4>Investir</h4><p>Cada R$ 5 mil em captação traz 10 alunos novos. Ficam só os que não cancelam: numa unidade com 76% de cancelamento, ficam 2; com 33%, ficam 7.</p></div>
+          <div><h4>Fechar</h4><p>Custa R$ 5 mil do orçamento (multa do aluguel e rescisões). A receita e o custo da unidade somem, e 20% dos alunos migram para a unidade aberta mais próxima.</p></div>
+          <div><h4>Orçamento</h4><p>O conselho tem R$ 20 mil para usar na reunião.</p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap ata" id="ata" hidden></section>
+
+  <!-- ===== CONCLUSÕES ===== -->
+  <section class="concl" id="conclusoes">
+    <div class="wrap">
+      <p class="kicker">Conclusões</p>
+      <h2 class="ch">O banco transformou suspeitas em números, e números em decisões.</h2>
+      <p class="clede">Antes, cada unidade tinha uma impressão. Agora, cada impressão tem uma consulta por trás.</p>
+      <div class="cgrid">
+        <article class="ccard">
+          <header><h3>São Bento do Sul</h3><span>A matriz</span></header>
+          <div class="cstep antes"><em>Antes</em><p>As turmas das 7h parecem sempre cheias, e ninguém sabe se vale abrir outra.</p></div>
+          <div class="cstep now"><em>Com o banco</em><p>95% a 100% de ocupação às 7h. Público com idade média de 50 anos e metade dos alunos no plano semestral.</p></div>
+          <div class="cstep dec"><em>Decisão</em><p>Abrir mais uma turma de Hatha pela manhã.</p></div>
+        </article>
+        <article class="ccard">
+          <header><h3>Rio Negrinho</h3><span>A vizinha</span></header>
+          <div class="cstep antes"><em>Antes</em><p>Os alunos fazem aula nas duas cidades, e ninguém sabe em que medida.</p></div>
+          <div class="cstep now"><em>Com o banco</em><p>52 alunos alternam entre Rio Negrinho e a matriz, e 1 em cada 3 aulas deles acontece fora da unidade de matrícula.</p></div>
+          <div class="cstep dec"><em>Decisão</em><p>Dividir a mensalidade pelos check-ins de cada unidade.</p></div>
+        </article>
+        <article class="ccard">
+          <header><h3>Jaraguá do Sul</h3><span>O público da indústria</span></header>
+          <div class="cstep antes"><em>Antes</em><p>Às 18h falta tapete, e uma instrutora já foi escalada em duas cidades ao mesmo tempo.</p></div>
+          <div class="cstep now"><em>Com o banco</em><p>813 check-ins às 18h contra 63 às 7h nos últimos 90 dias. A trigger impede conflito de horário na grade.</p></div>
+          <div class="cstep dec"><em>Decisão</em><p>Abrir turma às 19h e rever as turmas da manhã e do almoço.</p></div>
+        </article>
+        <article class="ccard">
+          <header><h3>Joinville</h3><span>O carro-chefe</span></header>
+          <div class="cstep antes"><em>Antes</em><p>A recepção achava que perdia alunos, mas não sabia quantos nem por quê.</p></div>
+          <div class="cstep now"><em>Com o banco</em><p>76% dos alunos cancelam, 145 de 258 nos 3 primeiros meses, ligado às aulas com nota 3,37.</p></div>
+          <div class="cstep dec"><em>Decisão</em><p>Trocar a instrutora e ligar para quem some há 3 semanas.</p></div>
+        </article>
+        <article class="ccard">
+          <header><h3>Blumenau</h3><span>A mais nova</span></header>
+          <div class="cstep antes"><em>Antes</em><p>Não se sabia se valia manter a unidade aberta.</p></div>
+          <div class="cstep now"><em>Com o banco</em><p>Dobrou de tamanho em 6 meses e tem o menor cancelamento da rede (33%). Faltam 35 alunos pagantes para a média.</p></div>
+          <div class="cstep dec"><em>Decisão</em><p>Manter, com meta de 49 alunos pagantes.</p></div>
+        </article>
+      </div>
+
+      <h2 class="ch2">Outras perguntas que o banco respondeu</h2>
+      <p class="clede">Uma de cada tema. São 27 consultas no total, todas no arquivo 04.</p>
+      <div class="agrid">
+        <article class="acard">
+          <span class="atopic">Visão geral</span>
+          <h3>Qual unidade mais cresceu nos últimos 6 meses?</h3>
+          <p class="abig">Blumenau dobrou</p>
+          <p class="atxt">De 8 para 16 alunos ativos. Joinville, a maior, foi a única que encolheu: de 81 para 76.</p>
+          <div class="afeat"><span>COUNT(DISTINCT CASE)</span><span>GROUP BY</span></div>
+          <details class="asql"><summary>Ver SQL <span class="mono">pergunta 3</span></summary>
+            <div class="codebox"><div class="codehead"><span>arquivo 04_perguntas_lotus_yoga.sql</span><button class="copy" data-copy="q3">Copiar SQL</button></div><pre data-code="q3"></pre></div>
+          </details>
+        </article>
+        <article class="acard">
+          <span class="atopic">O aluno que “viaja”</span>
+          <h3>Que parte das aulas acontece fora da unidade de matrícula?</h3>
+          <p class="abig">1 em cada 3</p>
+          <p class="atxt">Vale para os 52 alunos que alternam entre Rio Negrinho e São Bento do Sul: 33% das aulas deles são na outra cidade.</p>
+          <div class="afeat"><span>JOIN</span><span>subconsulta com IN</span><span>agregação condicional</span></div>
+          <details class="asql"><summary>Ver SQL <span class="mono">pergunta 7</span></summary>
+            <div class="codebox"><div class="codehead"><span>arquivo 04_perguntas_lotus_yoga.sql</span><button class="copy" data-copy="q7">Copiar SQL</button></div><pre data-code="q7"></pre></div>
+          </details>
+        </article>
+        <article class="acard">
+          <span class="atopic">Agenda das instrutoras</span>
+          <h3>Alguma instrutora está escalada em dois lugares ao mesmo tempo?</h3>
+          <p class="abig">Nenhum conflito</p>
+          <p class="atxt">Cinco dias têm duas turmas da mesma instrutora, todos com folga. O mais apertado: Helena dá aula às 7h em São Bento do Sul e às 18h em Rio Negrinho.</p>
+          <div class="afeat"><span>auto-junção</span><span>TIME_TO_SEC</span><span>CASE</span></div>
+          <details class="asql"><summary>Ver SQL <span class="mono">pergunta 9</span></summary>
+            <div class="codebox"><div class="codehead"><span>arquivo 04_perguntas_lotus_yoga.sql</span><button class="copy" data-copy="q9">Copiar SQL</button></div><pre data-code="q9"></pre></div>
+          </details>
+        </article>
+        <article class="acard">
+          <span class="atopic">Retenção</span>
+          <h3>Em que mês da matrícula o aluno costuma cancelar?</h3>
+          <p class="abig">43% nos 3 primeiros meses</p>
+          <p class="atxt">São 204 dos 474 cancelamentos. Em Joinville, 145 dos 258. O aluno desiste logo no começo.</p>
+          <div class="afeat"><span>subconsulta no FROM</span><span>TIMESTAMPDIFF</span><span>LEAST</span></div>
+          <details class="asql"><summary>Ver SQL <span class="mono">pergunta 13</span></summary>
+            <div class="codebox"><div class="codehead"><span>arquivo 04_perguntas_lotus_yoga.sql</span><button class="copy" data-copy="q13">Copiar SQL</button></div><pre data-code="q13"></pre></div>
+          </details>
+        </article>
+        <article class="acard">
+          <span class="atopic">Qualidade das aulas</span>
+          <h3>Turmas mais cheias recebem notas piores?</h3>
+          <p class="abig">Não: as lotadas têm a maior nota</p>
+          <p class="atxt">Aulas com 90% ou mais de ocupação têm nota média 4,47; as mais vazias ficam com 4,27. Quem pesa é a instrutora, não a lotação.</p>
+          <div class="afeat"><span>subconsulta no FROM</span><span>CASE</span><span>GROUP BY</span></div>
+          <details class="asql"><summary>Ver SQL <span class="mono">pergunta 20</span></summary>
+            <div class="codebox"><div class="codehead"><span>arquivo 04_perguntas_lotus_yoga.sql</span><button class="copy" data-copy="q20">Copiar SQL</button></div><pre data-code="q20"></pre></div>
+          </details>
+        </article>
+        <article class="acard">
+          <span class="atopic">Perfil das unidades</span>
+          <h3>Qual é a idade média dos alunos de cada unidade?</h3>
+          <p class="abig">50 anos × 28 anos</p>
+          <p class="atxt">São Bento do Sul tem o público mais velho; Jaraguá do Sul, o mais jovem. Os dados confirmaram o perfil que só se imaginava.</p>
+          <div class="afeat"><span>TIMESTAMPDIFF</span><span>AVG</span><span>MIN / MAX</span></div>
+          <details class="asql"><summary>Ver SQL <span class="mono">pergunta 21</span></summary>
+            <div class="codebox"><div class="codehead"><span>arquivo 04_perguntas_lotus_yoga.sql</span><button class="copy" data-copy="q21">Copiar SQL</button></div><pre data-code="q21"></pre></div>
+          </details>
+        </article>
+        <article class="acard">
+          <span class="atopic">Financeiro</span>
+          <h3>Qual forma de pagamento os alunos mais usam?</h3>
+          <p class="abig">Pix: 56,6%</p>
+          <p class="atxt">Depois vêm cartão (29,4%), boleto (9,4%) e dinheiro (4,6%).</p>
+          <div class="afeat"><span>COUNT</span><span>GROUP BY</span><span>subconsulta escalar</span></div>
+          <details class="asql"><summary>Ver SQL <span class="mono">pergunta 27</span></summary>
+            <div class="codebox"><div class="codehead"><span>arquivo 04_perguntas_lotus_yoga.sql</span><button class="copy" data-copy="q27">Copiar SQL</button></div><pre data-code="q27"></pre></div>
+          </details>
+        </article>
+      </div>
+
+      <h2 class="ch2">O que aprendi com o projeto</h2>
+      <div class="lgrid">
+<div class="lcard"><h3>Os dados derrubam palpites</h3><p>“Turmas lotadas” e “preço alto” pareciam as causas óbvias em Joinville. As consultas mostraram o contrário: a causa estava nas aulas.</p></div>
+<div class="lcard"><h3>A regra mora no banco</h3><p>Plano vencido e instrutora em dois lugares agora são barrados por triggers e restrições, e não mais pela memória da recepção. Vale para qualquer sistema que use o banco.</p></div>
+<div class="lcard"><h3>Cada fato num lugar só</h3><p>A normalização separou cidade, plano e pessoa. A UF fica na cidade, o preço no plano: nada se repete, nada se contradiz.</p></div>
+<div class="lcard"><h3>Próximos passos</h3><p>Trocar os dados simulados por dados reais e incluir as extensões que ficaram de fora: convênios com empresas, promoções e as despesas reais de cada unidade.</p></div>
+      </div>
+      <p class="moral2">Opinião abre a reunião. Dado fecha a decisão.</p>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-in" role="dialog" aria-modal="true" aria-labelledby="modal-t">
+      <h3 id="modal-t">Quem sai?</h3>
+      <p id="modal-sub"></p>
+      <div id="modal-opts" class="mopts"></div>
+      <button type="button" class="btn ghost" id="modal-cancel">Cancelar</button>
+    </div>
+  </div>
+  <div class="dragghost" id="ghost" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <footer>Lótus Yoga é uma empresa fictícia, criada para o projeto final de Banco de Dados. Os dados foram gerados por simulação.</footer>
+</div>
+
+
+<!-- ======================================================= DESENVOLVIMENTO -->
+<div id="v-dev" hidden>
+  <section class="wrap dev">
+    <div class="devhead">
+      <div>
+        <h1>Como o banco foi construído</h1>
+        <p>Os 12 itens mínimos pedidos para o projeto, cada um com o contexto na Lótus Yoga, o código e o arquivo onde está. Clique em um item para abrir.</p>
+      </div>
+      <div class="prog"><b>12 de 12</b><span>itens mínimos atendidos</span><div class="pt"><i></i></div></div>
+    </div>
+    <div class="files">
+      <span>01_criacao_lotus_yoga.sql</span><span>02_povoamento_lotus_yoga.sql</span><span>03_dml_consultas_lotus_yoga.sql</span><span>04_perguntas_lotus_yoga.sql</span><span>05_objetos_lotus_yoga.sql</span><span>06_app_lotus_yoga.py</span>
+    </div>
+
+    <section class="tools" aria-labelledby="tools-h">
+      <h2 id="tools-h">Ferramentas que usei</h2>
+      <p>Do planejamento à apresentação, estas foram as ferramentas do projeto e onde cada uma entrou.</p>
+      <div class="tgrid">
+        <div class="tool"><div class="th"><span class="ti">SQL</span><div><h3>MySQL Server</h3><span class="role">Banco de dados (SGBD)</span></div></div><p>Onde o banco lotus_yoga vive: as 12 tabelas, a view, a função, a procedure, as triggers e o índice.</p><span class="where">itens 5 a 11</span></div>
+        <div class="tool"><div class="th"><span class="ti">WB</span><div><h3>MySQL Workbench</h3><span class="role">Ambiente de trabalho no banco</span></div></div><p>Usado para rodar os scripts, consultar os dados, testar as perguntas e ver o EXPLAIN do índice.</p><span class="where">arquivos 01 a 05</span></div>
+        <div class="tool"><div class="th"><span class="ti">PY</span><div><h3>Python 3</h3><span class="role">Aplicação</span></div></div><p>Programa que conecta no banco, usa o padrão Repository e demonstra a consulta parametrizada.</p><span class="where">06_app_lotus_yoga.py · item 12</span></div>
+        <div class="tool"><div class="th"><span class="ti">DRV</span><div><h3>mysql-connector-python</h3><span class="role">Driver de conexão</span></div></div><p>Biblioteca oficial que liga o Python ao MySQL e envia os parâmetros separados do SQL (%s).</p><span class="where">item 12</span></div>
+        <div class="tool"><div class="th"><span class="ti">$_</span><div><h3>Terminal do macOS</h3><span class="role">Execução da aplicação</span></div></div><p>Onde o programa em Python é instalado (pip3) e executado ao vivo.</p><span class="where">item 12</span></div>
+        <div class="tool"><div class="th"><span class="ti">GEN</span><div><h3>Gerador de dados em Python</h3><span class="role">Povoamento por simulação</span></div></div><p>Script que simulou a rede mês a mês e gerou as 52.124 linhas, com o comportamento de cada unidade embutido.</p><span class="where">02_povoamento_lotus_yoga.sql</span></div>
+        <div class="tool"><div class="th"><span class="ti">XLS</span><div><h3>Planilha e Notion</h3><span class="role">Dicionário de dados</span></div></div><p>Organização das tabelas e colunas, e acompanhamento das etapas do projeto.</p><span class="where">planejamento</span></div>
+        <div class="tool"><div class="th"><span class="ti">WEB</span><div><h3>HTML, CSS e JavaScript</h3><span class="role">Frontend desta apresentação</span></div></div><p>Página feita sem frameworks: mapa em SVG, votação, gráficos e quiz em JavaScript puro, fontes do Google Fonts.</p><span class="where">esta página</span></div>
+        <div class="tool"><div class="th"><span class="ti">AI</span><div><h3>Claude (Anthropic)</h3><span class="role">Assistente de IA</span></div></div><p>Usado para povoar o banco, gerando os dados de exemplo, e para construir o frontend desta apresentação.</p><span class="where">povoamento e frontend</span></div>
+        <div class="tool"><div class="th"><span class="ti">URL</span><div><h3>Artifacts do Claude</h3><span class="role">Publicação</span></div></div><p>Hospedagem desta página e do painel da rede num link privado, aberto direto no navegador do MacBook na apresentação.</p><span class="where">esta página e o painel</span></div>
+      </div>
+    </section>
+
+    <div class="items">
+
+      <details class="item" open>
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">1</span><span class="tt">Modelagem conceitual (MER)<small>Entidades, atributos, relacionamentos, cardinalidades e participação</small></span><span class="arq">diagrama MER</span></summary>
+        <div class="ibody">
+          <div class="two">
+            <div class="box"><h4>Entidades</h4><p>Cidade, Unidade, Pessoa (superclasse) com Aluno e Instrutora (subclasses, especialização sobreposta: a Beatriz é as duas), Estilo, Turma, Plano, Assinatura e Pagamento (entidade fraca de Assinatura).</p></div>
+            <div class="box"><h4>Atributos especiais</h4><ul><li>Composto: endereço (logradouro, número, bairro, CEP)</li><li>Multivalorado: telefone</li><li>Derivados: idade, ocupação da turma, perfil da unidade</li></ul></div>
+          </div>
+          <div class="tbl"><table>
+            <thead><tr><th>Relacionamento</th><th>Cardinalidade</th><th>Participação</th></tr></thead>
+            <tbody>
+              <tr><td>Cidade localiza Unidade</td><td class="c">1:N</td><td>total do lado Unidade: toda unidade fica numa cidade</td></tr>
+              <tr><td>Unidade oferece Turma</td><td class="c">1:N</td><td>total do lado Turma</td></tr>
+              <tr><td>Instrutora ministra Turma</td><td class="c">1:N</td><td>total do lado Turma; parcial do lado Instrutora</td></tr>
+              <tr><td>Estilo classifica Turma</td><td class="c">1:N</td><td>total do lado Turma</td></tr>
+              <tr><td>Aluno faz check-in em Turma</td><td class="c">N:M</td><td>parcial dos dois lados (atributos: data, entrada, nota)</td></tr>
+              <tr><td>Aluno contrata Assinatura</td><td class="c">1:N</td><td>total do lado Assinatura</td></tr>
+              <tr><td>Plano define Assinatura</td><td class="c">1:N</td><td>total do lado Assinatura</td></tr>
+              <tr><td>Unidade matricula Assinatura</td><td class="c">1:N</td><td>total do lado Assinatura</td></tr>
+              <tr><td>Assinatura gera Pagamento</td><td class="c">1:N</td><td>total e identificador (Pagamento é entidade fraca)</td></tr>
+              <tr><td>Pessoa possui Telefone</td><td class="c">1:N</td><td>parcial do lado Pessoa</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">2</span><span class="tt">Modelo relacional<small>O MER mapeado em 12 tabelas, com chaves primárias e estrangeiras</small></span><span class="arq">01_criacao</span></summary>
+        <div class="ibody">
+          <p style="color:var(--muted);font-size:15px"><u>sublinhado</u> = chave primária · <i style="color:var(--sage)">itálico →</i> = chave estrangeira</p>
+          <div class="rel" id="relmodel"></div>
+          <div class="box"><h4>Regras de mapeamento usadas</h4><ul><li>1:N: a chave do lado 1 vira FK do lado N (ex.: <span class="mono">unidade.id_cidade</span>).</li><li>N:M: vira tabela própria com as duas FKs na PK (<span class="mono">checkin</span>).</li><li>Especialização: uma tabela por classe, a PK da subclasse é FK para <span class="mono">pessoa</span>.</li><li>Entidade fraca: PK composta pela chave do dono + chave parcial (<span class="mono">pagamento</span>).</li><li>Multivalorado: tabela própria (<span class="mono">telefone</span>).</li></ul></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">3</span><span class="tt">Normalização<small>Tabelas na 3FN, com a justificativa de uma decisão</small></span><span class="arq">01_criacao</span></summary>
+        <div class="ibody">
+          <div class="two">
+            <div class="box"><h4>1FN · um valor por campo</h4><p>Telefone virou tabela própria (uma linha por número) e o endereço foi quebrado em logradouro, número, bairro e CEP.</p></div>
+            <div class="box"><h4>2FN · dependência da chave inteira</h4><p>Em <span class="mono">checkin</span> (chave aluno + turma + data), a nota depende das três. O nome do aluno, que dependeria só de <span class="mono">id_aluno</span>, fica em <span class="mono">pessoa</span>.</p></div>
+          </div>
+          <div class="box" style="border:1px solid var(--accent)"><h4>3FN · a decisão justificada: a UF fica em cidade, não em unidade</h4><p>Se <span class="mono">unidade</span> guardasse a UF, haveria a dependência transitiva <span class="mono">id_unidade → id_cidade → uf</span>: a UF depende da cidade, não da unidade. Duas unidades na mesma cidade repetiriam a UF e poderiam até divergir. Separando <span class="mono">cidade(id_cidade, nome, uf)</span>, cada fato fica num lugar só. Pelo mesmo motivo, o preço fica em <span class="mono">plano</span>, e não em <span class="mono">assinatura</span>.</p></div>
+          <div class="two">
+            <div class="box"><h4>Não é redundância</h4><p><span class="mono">pagamento.valor</span> é o preço cobrado naquela parcela. Se o plano for reajustado, os pagamentos antigos continuam com o valor da época.</p></div>
+            <div class="box"><h4>Desnormalização controlada</h4><p><span class="mono">assinatura.creditos_restantes</span> poderia ser calculado contando check-ins, mas fica guardado para a consulta ser rápida. A trigger do check-in mantém o valor sempre certo.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">4</span><span class="tt">Álgebra relacional<small>Três consultas do projeto, uma delas explicada</small></span><span class="arq">04_perguntas</span></summary>
+        <div class="ibody">
+          <div class="box"><h4>Consulta explicada · pergunta 18, nota média de cada instrutora</h4>
+            <div class="alg"><span class="op">τ</span><sub>nota_media ↓</sub>( <span class="op">σ</span><sub>avaliacoes ≥ 100</sub>( <span class="op">γ</span><sub>id_pessoa, nome ; COUNT(nota) → avaliacoes, AVG(nota) → nota_media</sub>( <span class="op">σ</span><sub>nota ≠ nulo</sub>(checkin) <span class="op">⋈</span><sub>checkin.id_turma = turma.id_turma</sub> turma <span class="op">⋈</span><sub>turma.id_instrutora = pessoa.id_pessoa</sub> pessoa ) ) )</div>
+            <ol style="margin:12px 0 0;padding-left:20px;display:grid;gap:4px;font-size:15px">
+              <li><b>σ</b> (seleção) fica só com os check-ins que têm nota.</li>
+              <li><b>⋈</b> (junção) liga cada check-in à turma e a turma à instrutora.</li>
+              <li><b>γ</b> (agrupamento) agrupa por instrutora e calcula a quantidade e a média das notas.</li>
+              <li><b>σ</b> de novo, agora sobre o grupo: equivale ao <span class="mono">HAVING</span>.</li>
+              <li><b>τ</b> (ordenação) põe da maior para a menor nota: o <span class="mono">ORDER BY</span>.</li>
+            </ol>
+          </div>
+          <div class="box"><h4>Pergunta 12 · alunos ativos que sumiram há 3 semanas (diferença de conjuntos)</h4>
+            <div class="alg">Sumidos ← <span class="op">π</span><sub>id_aluno</sub>( <span class="op">σ</span><sub>status = 'ativa'</sub>(assinatura) ) <span class="op">−</span> <span class="op">π</span><sub>id_aluno</sub>( <span class="op">σ</span><sub>data_aula ≥ hoje − 21</sub>(checkin) )<br>Resultado ← <span class="op">π</span><sub>nome, sobrenome</sub>( Sumidos <span class="op">⋈</span><sub>id_aluno = id_pessoa</sub> pessoa )</div>
+          </div>
+          <div class="box"><h4>Pergunta 1 · alunos ativos por unidade</h4>
+            <div class="alg"><span class="op">γ</span><sub>unidade.nome ; COUNT(id_aluno) → alunos_ativos</sub>( <span class="op">σ</span><sub>status = 'ativa' ∧ data_inicio ≤ hoje ≤ data_fim</sub>(assinatura) <span class="op">⋈</span><sub>assinatura.id_unidade = unidade.id_unidade</sub> unidade )</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">5</span><span class="tt">DDL<small>CREATE TABLE com tipos, PK, FK, NOT NULL, UNIQUE e CHECK; ALTER TABLE</small></span><span class="arq">01_criacao</span></summary>
+        <div class="ibody">
+          <div class="two">
+            <div class="box"><h4>No projeto</h4><p>12 tabelas, 12 chaves primárias, 13 chaves estrangeiras, 6 UNIQUE e 16 CHECK. Tipos escolhidos pelo dado: <span class="mono">DECIMAL</span> para dinheiro, <span class="mono">CHAR(11)</span> para CPF, <span class="mono">ENUM</span> para status.</p></div>
+            <div class="box"><h4>ALTER TABLE</h4><p>O esquema evoluiu: removi <span class="mono">perfil</span> da unidade (atributo derivado) e acrescentei UNIQUE e CHECK em cidade, unidade e pessoa.</p></div>
+          </div>
+          <div class="codebox"><div class="codehead"><span>pagamento: PK composta, FK com CASCADE e CHECK entre colunas</span><button class="copy" data-copy="ddl">Copiar</button></div><pre data-code="ddl"></pre></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">6</span><span class="tt">DML<small>INSERT, UPDATE e DELETE com WHERE, SELECT com WHERE, ORDER BY, JOIN, subconsulta, GROUP BY e HAVING</small></span><span class="arq">02 · 03 · 04</span></summary>
+        <div class="ibody">
+          <div class="two">
+            <div class="box"><h4>Povoamento</h4><p>52.124 linhas inseridas por simulação, com o comportamento de cada unidade embutido: 735 pessoas, 4.730 assinaturas, 5.899 pagamentos e 39.051 check-ins.</p></div>
+            <div class="box"><h4>Consultas</h4><p>27 perguntas de negócio respondidas em SQL no arquivo 04, usando todos os recursos pedidos. As três da reunião usam JOIN, GROUP BY, HAVING, CASE e subconsulta.</p></div>
+          </div>
+          <div class="codebox"><div class="codehead"><span>UPDATE e DELETE com WHERE (arquivo 03)</span><button class="copy" data-copy="dml">Copiar</button></div><pre data-code="dml"></pre></div>
+          <div class="codebox"><div class="codehead"><span>SELECT com JOIN, GROUP BY, HAVING e subconsulta (pergunta 15)</span><button class="copy" data-copy="q15">Copiar</button></div><pre data-code="q15"></pre></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">7</span><span class="tt">Visão (VIEW)<small>vw_painel_unidade: o painel das 5 unidades num SELECT simples</small></span><span class="arq">05_objetos</span></summary>
+        <div class="ibody">
+          <div class="box"><h4>Contexto</h4><p>A dona da rede quer ver alunos ativos, taxa de cancelamento, nota das aulas e receita de cada unidade sem reescrever uma consulta grande toda vez. A view guarda a consulta com um nome e é usada como uma tabela. A aplicação em Python lê o painel por ela.</p></div>
+          <div class="codebox"><div class="codehead"><span>Criação e uso</span><button class="copy" data-copy="view">Copiar</button></div><pre data-code="view"></pre></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">8</span><span class="tt">Função e procedimento armazenado<small>fn_ocupacao_turma e sp_matricular_aluno</small></span><span class="arq">05_objetos</span></summary>
+        <div class="ibody">
+          <div class="two">
+            <div class="box"><h4>Função · fn_ocupacao_turma</h4><p>Devolve a ocupação média (%) de uma turma num período. Responde se vale abrir ou fechar um horário, e pode ser usada dentro de qualquer SELECT.</p></div>
+            <div class="box"><h4>Procedure · sp_matricular_aluno</h4><p>Matricular alguém mexe em 4 tabelas. A procedure faz tudo numa transação: grava pessoa, aluno, assinatura e parcelas, ou desfaz tudo se algo falhar.</p></div>
+          </div>
+          <div class="codebox"><div class="codehead"><span>Função</span><button class="copy" data-copy="func">Copiar</button></div><pre data-code="func"></pre></div>
+          <div class="codebox"><div class="codehead"><span>Stored procedure</span><button class="copy" data-copy="proc">Copiar</button></div><pre data-code="proc"></pre></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">9</span><span class="tt">Gatilho (TRIGGER)<small>trg_checkin_valida e trg_turma_sem_conflito: regras de integridade</small></span><span class="arq">05_objetos</span></summary>
+        <div class="ibody">
+          <div class="box"><h4>Contexto</h4><p>Antes, a recepção controlava no caderno quem podia fazer aula. Agora o banco recusa sozinho o check-in de quem está sem plano ativo ou sem créditos, e desconta 1 crédito a cada aula. Uma segunda trigger resolve o problema 02: impede cadastrar uma turma no mesmo horário de outra da mesma instrutora.</p></div>
+          <div class="codebox"><div class="codehead"><span>Trigger do check-in e a demonstração</span><button class="copy" data-copy="trig">Copiar</button></div><pre data-code="trig"></pre></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">10</span><span class="tt">Índice<small>idx_checkin_data, com EXPLAIN antes e depois</small></span><span class="arq">05_objetos</span></summary>
+        <div class="ibody">
+          <div class="box"><h4>Justificativa</h4><p><span class="mono">checkin</span> é a maior tabela (39 mil linhas) e é filtrada por data o tempo todo (quem sumiu há 3 semanas, ocupação dos últimos 90 dias). A chave primária começa por <span class="mono">id_aluno</span>, então não ajuda a buscar por data.</p></div>
+          <div class="explain">
+            <div class="bad"><span>Antes do índice · type</span><b>ALL</b><span>lê a tabela inteira: ~39.051 linhas</span></div>
+            <div class="good"><span>Depois do índice · type</span><b>range</b><span>usa idx_checkin_data: ~1.147 linhas</span></div>
+          </div>
+          <div class="codebox"><div class="codehead"><span>EXPLAIN, CREATE INDEX, EXPLAIN</span><button class="copy" data-copy="idx">Copiar</button></div><pre data-code="idx"></pre></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">11</span><span class="tt">Transação<small>START TRANSACTION, COMMIT e ROLLBACK, com as propriedades ACID</small></span><span class="arq">05_objetos</span></summary>
+        <div class="ibody">
+          <div class="box"><h4>Contexto</h4><p>A recepção começou a cancelar a matrícula da Clara por engano: dentro da transação, a assinatura aparece cancelada e sem parcelas. O <span class="mono">ROLLBACK</span> desfaz tudo. Quando ela paga a primeira parcela, o <span class="mono">COMMIT</span> grava de verdade. A procedure de matrícula usa o mesmo mecanismo automaticamente.</p></div>
+          <div class="acid">
+            <div><b>A</b><p><strong>Atomicidade:</strong> a matrícula grava as 4 tabelas ou nenhuma.</p></div>
+            <div><b>C</b><p><strong>Consistência:</strong> PK, FK e CHECK valem no fim de toda transação.</p></div>
+            <div><b>I</b><p><strong>Isolamento:</strong> outra conexão não vê o cancelamento antes do COMMIT.</p></div>
+            <div><b>D</b><p><strong>Durabilidade:</strong> depois do COMMIT, o pagamento sobrevive a uma queda do servidor.</p></div>
+          </div>
+          <div class="codebox"><div class="codehead"><span>ROLLBACK e COMMIT</span><button class="copy" data-copy="tx">Copiar</button></div><pre data-code="tx"></pre></div>
+        </div>
+      </details>
+
+      <details class="item">
+        <summary><span class="cb"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0D241E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="no">12</span><span class="tt">Conexão aplicação–banco<small>Python + mysql-connector, consulta parametrizada e padrão Repository</small></span><span class="arq">06_app (Python)</span></summary>
+        <div class="ibody">
+          <div class="two">
+            <div class="box"><h4>Padrão Repository</h4><p><span class="mono">AlunoRepository</span>, <span class="mono">CheckinRepository</span> e <span class="mono">UnidadeRepository</span> concentram o SQL. O resto do programa só chama métodos como <span class="mono">buscar_por_cpf()</span>.</p></div>
+            <div class="box"><h4>SQL injection na prática</h4><p>Com a entrada <span class="mono">' OR '1'='1</span>, a versão que junta texto devolve <b>730 alunos</b> (vaza o cadastro). A versão parametrizada (<span class="mono">%s</span>) devolve <b>0</b>.</p></div>
+          </div>
+          <div class="codebox"><div class="codehead"><span>Trecho de 06_app_lotus_yoga.py</span><button class="copy" data-copy="app">Copiar</button></div><pre data-code="app"></pre></div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+  <footer>Lótus Yoga é uma empresa fictícia, criada para o projeto final de Banco de Dados. Os dados foram gerados por simulação.</footer>
+</div>
+</main>
+
+<script type="text/plain" data-snip="q11" data-lang="sql">
+SELECT u.nome AS unidade,
+       COUNT(DISTINCT a.id_aluno) AS alunos_que_passaram,
+       COUNT(DISTINCT CASE WHEN a.status = 'cancelada' THEN a.id_aluno END) AS cancelaram,
+       ROUND(100 * COUNT(DISTINCT CASE WHEN a.status = 'cancelada' THEN a.id_aluno END)
+                 / COUNT(DISTINCT a.id_aluno), 1) AS taxa_cancelamento_pct
+FROM assinatura a
+JOIN unidade u ON u.id_unidade = a.id_unidade
+GROUP BY u.nome
+ORDER BY taxa_cancelamento_pct DESC;
+</script>
+<script type="text/plain" data-snip="q18" data-lang="sql">
+SELECT pe.nome, pe.sobrenome,
+       COUNT(c.nota) AS avaliacoes,
+       ROUND(AVG(c.nota), 2) AS nota_media
+FROM checkin c
+JOIN turma t   ON t.id_turma   = c.id_turma
+JOIN pessoa pe ON pe.id_pessoa = t.id_instrutora
+WHERE c.nota IS NOT NULL
+GROUP BY pe.id_pessoa, pe.nome, pe.sobrenome
+HAVING COUNT(c.nota) >= 100
+ORDER BY nota_media DESC;
+</script>
+<script type="text/plain" data-snip="q17" data-lang="sql">
+SELECT ROUND(AVG(r.receita), 2) AS receita_media_rede,
+       SUM(CASE WHEN r.unidade = 'Lótus Blumenau' THEN r.receita  END) AS receita_blumenau,
+       SUM(CASE WHEN r.unidade = 'Lótus Blumenau' THEN r.pagantes END) AS pagantes_blumenau,
+       ROUND(SUM(CASE WHEN r.unidade = 'Lótus Blumenau' THEN r.receita END)
+           / SUM(CASE WHEN r.unidade = 'Lótus Blumenau' THEN r.pagantes END), 2) AS ticket_medio_blumenau,
+       CEIL(AVG(r.receita)
+           / (SUM(CASE WHEN r.unidade = 'Lótus Blumenau' THEN r.receita END)
+            / SUM(CASE WHEN r.unidade = 'Lótus Blumenau' THEN r.pagantes END))) AS alunos_necessarios,
+       CEIL(AVG(r.receita)
+           / (SUM(CASE WHEN r.unidade = 'Lótus Blumenau' THEN r.receita END)
+            / SUM(CASE WHEN r.unidade = 'Lótus Blumenau' THEN r.pagantes END)))
+       - SUM(CASE WHEN r.unidade = 'Lótus Blumenau' THEN r.pagantes END) AS faltam
+FROM (
+    SELECT u.nome AS unidade,
+           SUM(p.valor) AS receita,
+           COUNT(DISTINCT a.id_aluno) AS pagantes
+    FROM pagamento p
+    JOIN assinatura a ON a.id_assinatura = p.id_assinatura
+    JOIN unidade u    ON u.id_unidade    = a.id_unidade
+    WHERE p.data_pagamento BETWEEN '2026-10-01' AND '2026-10-31'
+    GROUP BY u.nome
+) AS r;
+</script>
+<script type="text/plain" data-snip="q15" data-lang="sql">
+SELECT u.nome AS unidade, SUM(p.valor) AS receita_outubro
+FROM pagamento p
+JOIN assinatura a ON a.id_assinatura = p.id_assinatura
+JOIN unidade u    ON u.id_unidade    = a.id_unidade
+WHERE p.data_pagamento BETWEEN '2026-10-01' AND '2026-10-31'
+GROUP BY u.nome
+HAVING SUM(p.valor) < (
+    SELECT SUM(p2.valor) / COUNT(DISTINCT a2.id_unidade)
+    FROM pagamento p2
+    JOIN assinatura a2 ON a2.id_assinatura = p2.id_assinatura
+    WHERE p2.data_pagamento BETWEEN '2026-10-01' AND '2026-10-31'
+)
+ORDER BY receita_outubro;
+</script>
+<script type="text/plain" data-snip="q3" data-lang="sql">
+SELECT u.nome AS unidade,
+       COUNT(DISTINCT CASE WHEN DATE_SUB(@hoje, INTERVAL 6 MONTH)
+                                BETWEEN a.data_inicio AND a.data_fim
+                           THEN a.id_aluno END) AS ativos_6_meses_atras,
+       COUNT(DISTINCT CASE WHEN @hoje BETWEEN a.data_inicio AND a.data_fim
+                           THEN a.id_aluno END) AS ativos_hoje,
+       COUNT(DISTINCT CASE WHEN @hoje BETWEEN a.data_inicio AND a.data_fim
+                           THEN a.id_aluno END)
+     - COUNT(DISTINCT CASE WHEN DATE_SUB(@hoje, INTERVAL 6 MONTH)
+                                BETWEEN a.data_inicio AND a.data_fim
+                           THEN a.id_aluno END) AS crescimento
+FROM assinatura a
+JOIN unidade u ON u.id_unidade = a.id_unidade
+GROUP BY u.nome
+ORDER BY crescimento DESC;
+</script>
+<script type="text/plain" data-snip="q7" data-lang="sql">
+SELECT um.nome AS unidade_da_matricula,
+       COUNT(DISTINCT c.id_aluno) AS alunos,
+       COUNT(*) AS checkins_total,
+       SUM(t.id_unidade <> a.id_unidade) AS checkins_fora,
+       ROUND(100 * SUM(t.id_unidade <> a.id_unidade) / COUNT(*), 1) AS pct_fora
+FROM checkin c
+JOIN turma t      ON t.id_turma = c.id_turma
+JOIN assinatura a ON a.id_aluno = c.id_aluno
+                 AND c.data_aula BETWEEN a.data_inicio AND a.data_fim
+JOIN unidade um   ON um.id_unidade = a.id_unidade
+WHERE c.id_aluno IN (
+    SELECT c2.id_aluno
+    FROM checkin c2
+    JOIN turma t2      ON t2.id_turma = c2.id_turma
+    JOIN assinatura a2 ON a2.id_aluno = c2.id_aluno
+                      AND c2.data_aula BETWEEN a2.data_inicio AND a2.data_fim
+    WHERE t2.id_unidade <> a2.id_unidade
+)
+GROUP BY um.nome
+ORDER BY pct_fora DESC;
+</script>
+<script type="text/plain" data-snip="q9" data-lang="sql">
+SELECT pe.nome AS instrutora,
+       ELT(t1.dia_semana, 'dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb') AS dia,
+       u1.nome AS unidade_1, TIME_FORMAT(t1.hora_inicio, '%H:%i') AS inicio_1,
+       u2.nome AS unidade_2, TIME_FORMAT(t2.hora_inicio, '%H:%i') AS inicio_2,
+       (TIME_TO_SEC(t2.hora_inicio) - TIME_TO_SEC(t1.hora_inicio)) / 60
+           - t1.duracao_min AS intervalo_min,
+       CASE WHEN (TIME_TO_SEC(t2.hora_inicio) - TIME_TO_SEC(t1.hora_inicio)) / 60
+                 < t1.duracao_min
+            THEN 'CONFLITO' ELSE 'ok' END AS situacao
+FROM turma t1
+JOIN turma t2   ON t2.id_instrutora = t1.id_instrutora
+               AND t2.dia_semana    = t1.dia_semana
+               AND (t2.hora_inicio > t1.hora_inicio
+                    OR (t2.hora_inicio = t1.hora_inicio AND t2.id_turma > t1.id_turma))
+JOIN pessoa pe  ON pe.id_pessoa  = t1.id_instrutora
+JOIN unidade u1 ON u1.id_unidade = t1.id_unidade
+JOIN unidade u2 ON u2.id_unidade = t2.id_unidade
+ORDER BY situacao, pe.nome, t1.dia_semana;
+</script>
+<script type="text/plain" data-snip="q13" data-lang="sql">
+SELECT CASE WHEN x.mes_de_vida >= 13 THEN '13º ou mais'
+            ELSE CONCAT(x.mes_de_vida, 'º mês') END AS mes_do_cancelamento,
+       COUNT(*) AS cancelamentos,
+       SUM(x.unidade = 'Lótus Joinville') AS em_joinville
+FROM (
+    SELECT a.id_aluno, u.nome AS unidade,
+           LEAST(TIMESTAMPDIFF(MONTH, MIN(a.data_inicio), MAX(a.data_fim)) + 1, 13) AS mes_de_vida
+    FROM assinatura a
+    JOIN unidade u ON u.id_unidade = a.id_unidade
+    WHERE a.id_aluno IN (SELECT id_aluno FROM assinatura WHERE status = 'cancelada')
+    GROUP BY a.id_aluno, u.nome
+) AS x
+GROUP BY x.mes_de_vida
+ORDER BY x.mes_de_vida;
+</script>
+<script type="text/plain" data-snip="q20" data-lang="sql">
+SELECT CASE
+         WHEN 100 * x.presentes / x.capacidade_max >= 90 THEN 'lotada (90% ou mais)'
+         WHEN 100 * x.presentes / x.capacidade_max >= 60 THEN 'cheia (60% a 89%)'
+         WHEN 100 * x.presentes / x.capacidade_max >= 30 THEN 'média (30% a 59%)'
+         ELSE 'vazia (menos de 30%)'
+       END AS lotacao,
+       COUNT(*) AS aulas,
+       SUM(x.avaliacoes) AS avaliacoes,
+       ROUND(SUM(x.soma_notas) / SUM(x.avaliacoes), 2) AS nota_media
+FROM (
+    SELECT c.id_turma, c.data_aula, t.capacidade_max,
+           COUNT(*)      AS presentes,
+           COUNT(c.nota) AS avaliacoes,
+           SUM(c.nota)   AS soma_notas
+    FROM checkin c
+    JOIN turma t ON t.id_turma = c.id_turma
+    GROUP BY c.id_turma, c.data_aula, t.capacidade_max
+) AS x
+GROUP BY lotacao
+ORDER BY MIN(x.presentes / x.capacidade_max) DESC;
+</script>
+<script type="text/plain" data-snip="q21" data-lang="sql">
+SELECT u.nome AS unidade,
+       COUNT(DISTINCT a.id_aluno) AS alunos_ativos,
+       ROUND(AVG(TIMESTAMPDIFF(YEAR, pe.data_nascimento, @hoje)), 1) AS idade_media,
+       MIN(TIMESTAMPDIFF(YEAR, pe.data_nascimento, @hoje)) AS mais_novo,
+       MAX(TIMESTAMPDIFF(YEAR, pe.data_nascimento, @hoje)) AS mais_velho
+FROM assinatura a
+JOIN pessoa pe ON pe.id_pessoa  = a.id_aluno
+JOIN unidade u ON u.id_unidade  = a.id_unidade
+WHERE a.status = 'ativa'
+GROUP BY u.nome
+ORDER BY idade_media DESC;
+</script>
+<script type="text/plain" data-snip="q27" data-lang="sql">
+SELECT p.forma,
+       COUNT(*) AS pagamentos,
+       ROUND(100 * COUNT(*) / (SELECT COUNT(*) FROM pagamento
+                               WHERE data_pagamento IS NOT NULL), 1) AS pct,
+       SUM(p.valor) AS valor_total
+FROM pagamento p
+WHERE p.data_pagamento IS NOT NULL
+GROUP BY p.forma
+ORDER BY pagamentos DESC;
+</script>
+<script type="text/plain" data-snip="ddl" data-lang="sql">
+-- 12. PAGAMENTO (entidade fraca de assinatura)
+CREATE TABLE pagamento (
+    id_assinatura    INT           NOT NULL,
+    num_parcela      TINYINT       NOT NULL,
+    valor            DECIMAL(8,2)  NOT NULL,
+    data_vencimento  DATE          NOT NULL,
+    data_pagamento   DATE          NULL,            -- NULL = em aberto
+    forma            ENUM('pix', 'cartao', 'boleto', 'dinheiro') NULL,
+    CONSTRAINT pk_pagamento PRIMARY KEY (id_assinatura, num_parcela),
+    CONSTRAINT fk_pagamento_assinatura FOREIGN KEY (id_assinatura)
+        REFERENCES assinatura (id_assinatura) ON DELETE CASCADE,
+    CONSTRAINT chk_pagamento_valor   CHECK (valor > 0),
+    CONSTRAINT chk_pagamento_parcela CHECK (num_parcela > 0),
+    CONSTRAINT chk_pagamento_quitado CHECK (
+        (data_pagamento IS NULL AND forma IS NULL) OR
+        (data_pagamento IS NOT NULL AND forma IS NOT NULL)
+    )
+);
+
+-- Evolução do esquema
+ALTER TABLE unidade DROP COLUMN perfil;
+
+ALTER TABLE cidade
+    ADD CONSTRAINT uq_cidade_nome_uf UNIQUE (nome, uf),
+    ADD CONSTRAINT chk_cidade_uf CHECK (CHAR_LENGTH(uf) = 2);
+</script>
+<script type="text/plain" data-snip="dml" data-lang="sql">
+-- UPDATE: registra o pagamento de uma parcela em aberto
+UPDATE pagamento
+SET data_pagamento = @hoje,
+    forma          = 'pix'
+WHERE id_assinatura = @ass
+  AND num_parcela   = @parcela
+  AND data_pagamento IS NULL;
+
+-- DELETE: apaga um cadastro feito por engano
+-- (aluno e telefone somem junto por causa do ON DELETE CASCADE)
+DELETE FROM pessoa
+WHERE id_pessoa = @id_teste;
+</script>
+<script type="text/plain" data-snip="view" data-lang="sql">
+CREATE VIEW vw_painel_unidade AS
+SELECT u.id_unidade,
+       u.nome AS unidade,
+       c.nome AS cidade,
+       u.data_abertura,
+       (SELECT COUNT(DISTINCT a.id_aluno) FROM assinatura a
+         WHERE a.id_unidade = u.id_unidade AND a.status = 'ativa')        AS alunos_ativos,
+       (SELECT COUNT(DISTINCT a.id_aluno) FROM assinatura a
+         WHERE a.id_unidade = u.id_unidade)                               AS alunos_que_passaram,
+       (SELECT ROUND(100 * COUNT(DISTINCT CASE WHEN a.status = 'cancelada' THEN a.id_aluno END)
+                         / COUNT(DISTINCT a.id_aluno), 1)
+          FROM assinatura a WHERE a.id_unidade = u.id_unidade)            AS taxa_cancelamento_pct,
+       (SELECT ROUND(AVG(ch.nota), 2) FROM checkin ch
+          JOIN turma t ON t.id_turma = ch.id_turma
+         WHERE t.id_unidade = u.id_unidade)                               AS nota_media_aulas,
+       (SELECT COALESCE(SUM(p.valor), 0) FROM pagamento p
+          JOIN assinatura a ON a.id_assinatura = p.id_assinatura
+         WHERE a.id_unidade = u.id_unidade AND p.data_pagamento IS NOT NULL) AS receita_total
+FROM unidade u
+JOIN cidade c ON c.id_cidade = u.id_cidade;
+
+-- Uso
+SELECT * FROM vw_painel_unidade
+ORDER BY taxa_cancelamento_pct DESC;
+</script>
+<script type="text/plain" data-snip="func" data-lang="sql">
+DELIMITER $$
+
+CREATE FUNCTION fn_ocupacao_turma(p_id_turma INT, p_dias INT, p_referencia DATE)
+RETURNS DECIMAL(5,1)
+READS SQL DATA
+BEGIN
+    DECLARE v_capacidade SMALLINT;
+    DECLARE v_media      DECIMAL(8,2);
+
+    SELECT capacidade_max INTO v_capacidade
+    FROM turma
+    WHERE id_turma = p_id_turma;
+
+    SELECT AVG(x.presentes) INTO v_media
+    FROM (
+        SELECT data_aula, COUNT(*) AS presentes
+        FROM checkin
+        WHERE id_turma = p_id_turma
+          AND data_aula BETWEEN DATE_SUB(p_referencia, INTERVAL p_dias DAY) AND p_referencia
+        GROUP BY data_aula
+    ) AS x;
+
+    IF v_capacidade IS NULL OR v_media IS NULL THEN
+        RETURN 0;
+    END IF;
+
+    RETURN ROUND(100 * v_media / v_capacidade, 1);
+END $$
+
+DELIMITER ;
+
+-- Uso dentro de um SELECT
+SELECT u.nome AS unidade,
+       ELT(t.dia_semana, 'dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb') AS dia,
+       TIME_FORMAT(t.hora_inicio, '%H:%i') AS horario,
+       fn_ocupacao_turma(t.id_turma, 90, @hoje) AS ocupacao_pct
+FROM turma t
+JOIN unidade u ON u.id_unidade = t.id_unidade
+ORDER BY ocupacao_pct DESC;
+</script>
+<script type="text/plain" data-snip="proc" data-lang="sql">
+DELIMITER $$
+
+CREATE PROCEDURE sp_matricular_aluno(
+    IN  p_nome           VARCHAR(60),
+    IN  p_sobrenome      VARCHAR(100),
+    IN  p_cpf            CHAR(11),
+    IN  p_email          VARCHAR(120),
+    IN  p_nascimento     DATE,
+    IN  p_id_unidade     INT,
+    IN  p_id_plano       INT,
+    IN  p_inicio         DATE,
+    OUT p_id_assinatura  INT
+)
+BEGIN
+    DECLARE v_id_pessoa INT;
+    DECLARE v_preco     DECIMAL(8,2);
+    DECLARE v_aulas     TINYINT;
+    DECLARE v_meses     TINYINT;
+    DECLARE i           INT DEFAULT 1;
+
+    -- Se qualquer comando abaixo der erro: desfaz tudo e repassa o erro
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    SELECT preco, aulas_por_mes, duracao_meses
+      INTO v_preco, v_aulas, v_meses
+    FROM plano
+    WHERE id_plano = p_id_plano;
+
+    IF v_preco IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Matrícula recusada: plano inexistente.';
+    END IF;
+
+    START TRANSACTION;
+
+        INSERT INTO pessoa (nome, sobrenome, cpf, email, data_nascimento)
+        VALUES (p_nome, p_sobrenome, p_cpf, p_email, p_nascimento);
+
+        SET v_id_pessoa = LAST_INSERT_ID();
+
+        INSERT INTO aluno (id_pessoa, data_cadastro, como_conheceu)
+        VALUES (v_id_pessoa, p_inicio, NULL);
+
+        INSERT INTO assinatura (id_aluno, id_plano, id_unidade, data_inicio, data_fim,
+                                status, creditos_restantes)
+        VALUES (v_id_pessoa, p_id_plano, p_id_unidade, p_inicio,
+                DATE_SUB(DATE_ADD(p_inicio, INTERVAL v_meses MONTH), INTERVAL 1 DAY),
+                'ativa', v_aulas * v_meses);      -- NULL quando o plano é ilimitado
+
+        SET p_id_assinatura = LAST_INSERT_ID();
+
+        WHILE i <= v_meses DO
+            INSERT INTO pagamento (id_assinatura, num_parcela, valor, data_vencimento)
+            VALUES (p_id_assinatura, i, v_preco, DATE_ADD(p_inicio, INTERVAL i - 1 MONTH));
+            SET i = i + 1;
+        END WHILE;
+
+    COMMIT;
+END $$
+
+DELIMITER ;
+
+-- Uso
+CALL sp_matricular_aluno('Clara', 'Teste', '52998224725', 'clara.teste@email.com',
+                         '1995-04-10', 5, 2, @hoje, @nova_assinatura);
+</script>
+<script type="text/plain" data-snip="trig" data-lang="sql">
+DELIMITER $$
+
+CREATE TRIGGER trg_checkin_valida
+BEFORE INSERT ON checkin
+FOR EACH ROW
+BEGIN
+    DECLARE v_dia        TINYINT;
+    DECLARE v_assinatura INT;
+    DECLARE v_creditos   SMALLINT;
+
+    SELECT dia_semana INTO v_dia
+    FROM turma
+    WHERE id_turma = NEW.id_turma;
+
+    IF v_dia <> DAYOFWEEK(NEW.data_aula) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Check-in recusado: a turma não acontece nesse dia da semana.';
+    END IF;
+
+    SELECT id_assinatura, creditos_restantes
+      INTO v_assinatura, v_creditos
+    FROM assinatura
+    WHERE id_aluno = NEW.id_aluno
+      AND status = 'ativa'
+      AND NEW.data_aula BETWEEN data_inicio AND data_fim
+    ORDER BY data_inicio DESC
+    LIMIT 1;
+
+    IF v_assinatura IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Check-in recusado: o aluno não tem assinatura ativa nessa data.';
+    ELSEIF v_creditos IS NOT NULL AND v_creditos <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Check-in recusado: os créditos do plano acabaram.';
+    ELSEIF v_creditos IS NOT NULL THEN
+        UPDATE assinatura
+        SET creditos_restantes = creditos_restantes - 1
+        WHERE id_assinatura = v_assinatura;
+    END IF;
+END $$
+
+DELIMITER ;
+
+-- Demonstração: aluno sem plano ativo tenta fazer check-in
+INSERT INTO checkin (id_aluno, id_turma, data_aula, data_hora_entrada)
+VALUES (@aluno_sem_plano, @turma_bnu, @hoje, TIMESTAMP(@hoje, '18:25:00'));
+-- ERRO 1644: Check-in recusado: o aluno não tem assinatura ativa nessa data.
+</script>
+<script type="text/plain" data-snip="idx" data-lang="sql">
+-- Antes: type = ALL, ~39.051 linhas
+EXPLAIN
+SELECT * FROM checkin
+WHERE data_aula >= DATE_SUB(@hoje, INTERVAL 21 DAY);
+
+CREATE INDEX idx_checkin_data ON checkin (data_aula);
+
+-- Depois: type = range, key = idx_checkin_data, ~1.147 linhas
+EXPLAIN
+SELECT * FROM checkin
+WHERE data_aula >= DATE_SUB(@hoje, INTERVAL 21 DAY);
+</script>
+<script type="text/plain" data-snip="tx" data-lang="sql">
+START TRANSACTION;
+
+UPDATE assinatura
+SET status = 'cancelada', data_fim = @hoje
+WHERE id_assinatura = @nova_assinatura;
+
+DELETE FROM pagamento
+WHERE id_assinatura = @nova_assinatura
+  AND data_pagamento IS NULL;
+
+-- Dentro da transação: aparece cancelada e sem parcelas
+SELECT status, data_fim FROM assinatura WHERE id_assinatura = @nova_assinatura;
+SELECT COUNT(*) AS parcelas FROM pagamento WHERE id_assinatura = @nova_assinatura;
+
+ROLLBACK;
+
+-- Depois do ROLLBACK: a assinatura volta a ficar ativa e com a parcela.
+
+-- A Clara pagou a 1ª parcela: agora grava de verdade
+START TRANSACTION;
+
+UPDATE pagamento
+SET data_pagamento = @hoje, forma = 'pix'
+WHERE id_assinatura = @nova_assinatura AND num_parcela = 1;
+
+COMMIT;
+</script>
+<script type="text/plain" data-snip="app" data-lang="py">
+class AlunoRepository:
+    def __init__(self, conexao):
+        self.conexao = conexao
+
+    def _consultar(self, sql, parametros=None) -> list[Aluno]:
+        cur = self.conexao.cursor()
+        try:
+            cur.execute(sql, parametros)
+            return [Aluno(*linha) for linha in cur.fetchall()]
+        finally:
+            cur.close()
+
+    def buscar_por_cpf(self, cpf: str) -> list[Aluno]:
+        """Versão SEGURA: o valor vai separado do SQL (%s)."""
+        sql = """
+            SELECT p.id_pessoa, p.nome, p.sobrenome, p.cpf, p.email
+            FROM pessoa p
+            JOIN aluno a ON a.id_pessoa = p.id_pessoa
+            WHERE p.cpf = %s
+        """
+        return self._consultar(sql, (cpf,))
+
+    def buscar_por_cpf_INSEGURO(self, cpf: str) -> list[Aluno]:
+        """NÃO FAZER: o valor é colado dentro do texto do SQL.
+        Existe aqui só para mostrar o ataque na apresentação."""
+        sql = f"""
+            SELECT p.id_pessoa, p.nome, p.sobrenome, p.cpf, p.email
+            FROM pessoa p
+            JOIN aluno a ON a.id_pessoa = p.id_pessoa
+            WHERE p.cpf = '{cpf}'
+        """
+        return self._consultar(sql)
+
+
+# Na demonstração:
+    ataque = "' OR '1'='1"
+    print(f"\n=== Tentativa de SQL injection com o CPF: {ataque} ===")
+    inseguro = alunos.buscar_por_cpf_INSEGURO(ataque)
+    seguro = alunos.buscar_por_cpf(ataque)
+    print(f"  Versão INSEGURA devolveu {len(inseguro)} alunos (vazou o cadastro inteiro)")
+    print(f"  Versão SEGURA devolveu   {len(seguro)} alunos (tratou o texto como um CPF)")
+</script>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- realce de código ---------- */
+const PYKW = new Set(["def", "class", "return", "import", "from", "try", "except", "finally", "for", "in", "if", "else", "None", "True", "False", "with", "as", "self"]);
+function highlight(src, lang) {
+  const re = lang === "py"
+    ? /(#[^\n]*|"""[\s\S]*?"""|f?"(?:[^"\\\n]|\\.)*"|f?'(?:[^'\\\n]|\\.)*'|\b[A-Za-z_]+\b|\b\d+(?:\.\d+)?\b)/g
+    : /(--[^\n]*|'(?:[^'\\]|\\.)*'|\b[A-Z_]{2,}\b|\b\d+(?:\.\d+)?\b)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    const t = m[0];
+    let cls = null;
+    if (t.startsWith("--") || t.startsWith("#")) cls = "c";
+    else if (/^f?["']/.test(t)) cls = "s";
+    else if (/^\d/.test(t)) cls = "n";
+    else if (lang === "py" ? PYKW.has(t) : true) cls = "k";
+    out += cls ? `<span class="${cls}">${esc(t)}</span>` : esc(t);
+    last = m.index + t.length;
+  }
+  return out + esc(src.slice(last));
+}
+const CODE = {};
+$$('script[type="text/plain"][data-snip]').forEach(s => { CODE[s.dataset.snip] = { txt: s.textContent.replace(/^\n+|\s+$/g, ""), lang: s.dataset.lang || "sql" }; });
+$$("pre[data-code]").forEach(p => { const c = CODE[p.dataset.code]; if (c) p.innerHTML = highlight(c.txt, c.lang); });
+$$("button.copy").forEach(b => b.addEventListener("click", async () => {
+  const c = CODE[b.dataset.copy]; if (!c) return;
+  try { await navigator.clipboard.writeText(c.txt); b.textContent = "Copiado"; }
+  catch (e) {
+    const pre = b.closest(".codebox").querySelector("pre");
+    const r = document.createRange(); r.selectNodeContents(pre);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    b.textContent = "Selecionado: Cmd+C";
+  }
+  setTimeout(() => { b.textContent = b.closest(".item") ? "Copiar" : "Copiar SQL"; }, 1800);
+}));
+
+/* ---------- modelo relacional ---------- */
+const REL = [
+  ["cidade", ["*id_cidade", "nome", "uf"]],
+  ["unidade", ["*id_unidade", ">id_cidade:cidade", "nome", "logradouro", "numero", "bairro", "cep", "data_abertura"]],
+  ["pessoa", ["*id_pessoa", "nome", "sobrenome", "cpf", "email", "data_nascimento", "logradouro", "numero", "bairro", "cep"]],
+  ["aluno", ["*>id_pessoa:pessoa", "data_cadastro", "como_conheceu"]],
+  ["instrutora", ["*>id_pessoa:pessoa", "registro_profissional", "data_contratacao", "biografia"]],
+  ["telefone", ["*>id_pessoa:pessoa", "*numero", "tipo"]],
+  ["estilo", ["*id_estilo", "nome", "nivel"]],
+  ["turma", ["*id_turma", ">id_unidade:unidade", ">id_estilo:estilo", ">id_instrutora:instrutora", "dia_semana", "hora_inicio", "duracao_min", "capacidade_max"]],
+  ["checkin", ["*>id_aluno:aluno", "*>id_turma:turma", "*data_aula", "data_hora_entrada", "nota"]],
+  ["plano", ["*id_plano", "nome", "preco", "aulas_por_mes", "duracao_meses"]],
+  ["assinatura", ["*id_assinatura", ">id_aluno:aluno", ">id_plano:plano", ">id_unidade:unidade", "data_inicio", "data_fim", "status", "creditos_restantes"]],
+  ["pagamento", ["*>id_assinatura:assinatura", "*num_parcela", "valor", "data_vencimento", "data_pagamento", "forma"]]
+];
+$("#relmodel").innerHTML = REL.map(([t, cols]) => `<div><b>${t}</b>(${cols.map(c => {
+  const pk = c.includes("*"), fk = c.includes(">");
+  let [name, ref] = c.replace(/[*>]/g, "").split(":");
+  let h = esc(name);
+  if (fk) h = `<i>${h} → ${esc(ref)}</i>`;
+  if (pk) h = `<u>${h}</u>`;
+  return h;
+}).join(", ")})</div>`).join("");
+
+/* ---------- abas ---------- */
+function showView() {
+  const dev = location.hash === "#desenvolvimento";
+  $("#v-reuniao").hidden = dev; $("#v-dev").hidden = !dev;
+  $("#t-reuniao").setAttribute("aria-selected", String(!dev));
+  $("#t-dev").setAttribute("aria-selected", String(dev));
+  $(".score").style.visibility = dev ? "hidden" : "visible";
+}
+$$(".tab").forEach(t => t.addEventListener("click", e => { e.preventDefault(); history.replaceState(null, "", "#" + t.dataset.v.replace(/^#/, "")); showView(); requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" })); }));
+window.addEventListener("hashchange", showView);
+showView();
+
+/* ---------- mapa da narrativa ---------- */
+const UNITS = [
+  { id: "sbs", nome: "São Bento do Sul", lat: -26.2496, lon: -49.3786, dx: 0, dy: -40, a: "middle", hint: "manhãs lotadas?" },
+  { id: "rn", nome: "Rio Negrinho", lat: -26.2546, lon: -49.5186, dx: 0, dy: 36, a: "middle", hint: "receita dividida?" },
+  { id: "jgs", nome: "Jaraguá do Sul", lat: -26.4851, lon: -49.0661, dx: -20, dy: 4, a: "end", hint: "18h lotada?" },
+  { id: "jve", nome: "Joinville", lat: -26.3045, lon: -48.8487, dx: -6, dy: 38, a: "middle", hint: "perde alunos?" },
+  { id: "bnu", nome: "Blumenau", lat: -26.9194, lon: -49.0661, dx: 22, dy: 4, a: "start", hint: "vale a pena?" }
+];
+const UST = {};
+UNITS.forEach(u => { UST[u.id] = ["pending", u.hint]; });
+let FOCUS = null;
+const W = 600, H = 520, L0 = -49.72, L1 = -48.60, A0 = -26.08, A1 = -27.02;
+const px = lon => (lon - L0) / (L1 - L0) * W, py = lat => (A0 - lat) / (A0 - A1) * H;
+const COLOR = { pending: "#7FA595", alert: "#F2917F", ok: "#86D6A9" };
+let revealed = 0, fogOn = false;
+function drawMap() {
+  let s = "";
+  for (let lon = -49.6; lon <= -48.65; lon += 0.2) s += `<line class="grid" x1="${px(lon)}" x2="${px(lon)}" y1="0" y2="${H}"/>`;
+  for (let lat = -26.2; lat >= -27.0; lat -= 0.2) s += `<line class="grid" x1="0" x2="${W}" y1="${py(lat)}" y2="${py(lat)}"/>`;
+  const hub = UNITS[0];
+  UNITS.slice(1).forEach(u => {
+    const x1 = px(hub.lon), y1 = py(hub.lat), x2 = px(u.lon), y2 = py(u.lat);
+    s += `<path class="route" d="M${x1},${y1} Q${(x1 + x2) / 2},${(y1 + y2) / 2 - 20} ${x2},${y2}"/>`;
+  });
+  UNITS.forEach(u => {
+    const [st, tag] = UST[u.id], x = px(u.lon), y = py(u.lat), c = COLOR[st];
+    const dim = FOCUS && FOCUS !== "all" && FOCUS !== u.id;
+    s += `<g class="mu${dim ? " dim" : ""}${FOCUS === u.id ? " focus" : ""}">`;
+    if (FOCUS === u.id) s += `<circle class="halo" cx="${x}" cy="${y}" r="30" stroke="${c}"/>`;
+    if (st === "pending") s += `<circle class="pulse" cx="${x}" cy="${y}" r="12" fill="none" stroke="${c}" stroke-width="2"/>`;
+    else s += `<circle class="ring" cx="${x}" cy="${y}" r="19" stroke="${c}"/>`;
+    s += `<circle class="dot" cx="${x}" cy="${y}" r="12" fill="${c}"/>`;
+    s += `<text class="u-name" x="${x + u.dx}" y="${y + u.dy}" text-anchor="${u.a}">${esc(u.nome)}</text>`;
+    s += `<text class="u-tag ${st}" x="${x + u.dx}" y="${y + u.dy + 17}" text-anchor="${u.a}">${esc(tag)}</text>`;
+    s += `</g>`;
+  });
+  $("#map").innerHTML = s;
+  document.documentElement.style.setProperty("--fog", String(fogOn ? Math.max(0.08, 1 - revealed / 3) : 0.12));
+}
+function setUnit(id, st, tag) { UST[id] = [st, tag]; drawMap(); }
+drawMap();
+
+/* Qual seção está sendo lida: a última cujo título já passou da linha de leitura
+   (40% da altura da tela). Calculado a cada rolagem, sem saltos entre seções. */
+const STEPS = $$(".steps > .step");
+let activeKey = null;
+function applyStep(u) {
+  const key = u || "intro";
+  if (key === activeKey) return;
+  activeKey = key;
+  fogOn = (u === "pauta");
+  if (!u) { FOCUS = null; $("#map-title").textContent = "Mapa da rede"; $("#map-sub").textContent = "Role a página para conhecer cada unidade."; }
+  else if (u === "pauta" || u === "all") { FOCUS = "all"; $("#map-title").textContent = "Mapa da rede"; $("#map-sub").textContent = u === "pauta" ? "A neblina some conforme os dados respondem." : "As 5 unidades juntas, prontas para a reunião."; }
+  else { FOCUS = u; $("#map-title").textContent = UNITS.find(x => x.id === u).nome; $("#map-sub").textContent = "Onde fica na rede."; }
+  drawMap();
+}
+function trackStep() {
+  const line = innerHeight * 0.4;
+  let cur = null;
+  for (const s of STEPS) {
+    const head = s.querySelector("h2") || s;
+    if (head.getBoundingClientRect().top <= line) cur = s; else break;
+  }
+  applyStep(cur ? cur.dataset.unit : null);
+}
+let stepTick = false;
+addEventListener("scroll", () => { if (!stepTick) { stepTick = true; requestAnimationFrame(() => { stepTick = false; trackStep(); }); } }, { passive: true });
+addEventListener("resize", trackStep);
+trackStep();
+
+/* ---------- votos e revelações ---------- */
+const ANSWER = { d1: "C", d2: "C", d3: "C" };
+const VOTE = {}, SCORE = { c: 0, d: 0 };
+function updateScore() { $("#sc-c").textContent = `${SCORE.c}/3`; $("#sc-d").textContent = `${SCORE.d}/3`; }
+$$(".opts[data-d]").forEach(group => {
+  const d = group.dataset.d;
+  group.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    if (group.dataset.locked) return;
+    group.querySelectorAll(".opt").forEach(o => o.classList.toggle("chosen", o === b));
+    VOTE[d] = b.dataset.o;
+    const btn = $(`[data-reveal="${d}"]`); if (btn) btn.disabled = false;
+  }));
+});
+const D1 = [["Joinville", 76.1, "258 de 339 alunos"], ["Rio Negrinho", 58.2, "46 de 79"], ["São Bento do Sul", 56.5, "91 de 161"], ["Jaraguá do Sul", 56.3, "71 de 126"], ["Blumenau", 33.3, "8 de 24"]];
+const D2 = [["Helena", 4.57, "São Bento do Sul e Rio Negrinho · 4.747 avaliações"], ["Camila", 4.50, "Jaraguá do Sul e Joinville · 1.889"], ["Marina", 4.40, "São Bento do Sul · 1.401"], ["Beatriz", 4.34, "Rio Negrinho · 1.530"], ["Larissa", 4.27, "Jaraguá do Sul · 1.294"], ["Patrícia", 4.19, "Blumenau · 142"], ["Fernanda", 3.37, "Joinville · 2.536 avaliações"]];
+function bars(el, rows, max, fmt, hot) {
+  el.innerHTML = rows.map(([n, v, x]) => `<div class="bar${hot(n) ? " hot" : ""}"><span class="nm">${esc(n)}</span><span class="tr"><span class="fl" data-w="${v / max * 100}"></span></span><span class="v">${fmt(v)}</span><span class="x">${esc(x)}</span></div>`).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll(".fl").forEach(f => { f.style.width = f.dataset.w + "%"; })));
+}
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el, to, ms) {
+  const t0 = performance.now(), fmt = v => "R$ " + Math.round(v).toLocaleString("pt-BR");
+  if (reduceMotion) { el.textContent = fmt(to); return; }
+  const step = t => { const k = Math.min(1, (t - t0) / ms); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function reveal(d) {
+  const group = $(`.opts[data-d="${d}"]`); group.dataset.locked = "1";
+  const right = ANSWER[d], chosen = VOTE[d];
+  group.querySelectorAll(".opt").forEach(o => {
+    if (o.dataset.o === right) { o.classList.add("right"); o.insertAdjacentHTML("beforeend", `<span class="tagv">resposta dos dados</span>`); }
+    else if (o.dataset.o === chosen) o.classList.add("wrong");
+  });
+  const ok = chosen === right;
+  const vd = $("#vd-" + d); vd.textContent = ok ? "O conselho acertou." : "O conselho errou. Os dados corrigiram.";
+  vd.className = "verdict " + (ok ? "ok" : "no");
+  if (ok) SCORE.c++;
+  SCORE.d++; revealed++; updateScore();
+  $(`[data-reveal="${d}"]`).disabled = true;
+  $("#r-" + d).hidden = false;
+  if (d === "d1") {
+    bars($("#bars-d1"), D1, 100, v => v.toFixed(1).replace(".", ",") + "%", n => n === "Joinville");
+    setUnit("jve", "alert", "perde 76% dos alunos");
+    $("#money").hidden = false; countUp($("#money-v"), 14888, 1800);
+  }
+  if (d === "d2") {
+    bars($("#bars-d2"), D2, 5, v => v.toFixed(2).replace(".", ","), n => n === "Fernanda");
+    setUnit("jve", "alert", "retenção · qualidade das aulas");
+  }
+  if (d === "d3") {
+    setUnit("bnu", "alert", "faltam 35 alunos");
+    requestAnimationFrame(() => requestAnimationFrame(() => { $("#g-now").style.width = (14 / 60 * 100) + "%"; }));
+  }
+}
+$$("[data-reveal]").forEach(b => b.addEventListener("click", () => reveal(b.dataset.reveal)));
+
+/* =====================================================================
+   MESA DO CONSELHO (simulação)
+   ===================================================================== */
+const K_CANCEL = 19.9;          // pontos de cancelamento por ponto de nota
+const FIX = {
+  sbs: { nome: "São Bento do Sul", alunos: 69, receita: 16790, custo: 11000, passaram: 161, cancel: 56.5, nota: 4.53, ticket: 258.31, instr: { Helena: 0.6, Marina: 0.4 }, pos: [2, 3] },
+  rn: { nome: "Rio Negrinho", alunos: 31, receita: 7437, custo: 5200, passaram: 79, cancel: 58.2, nota: 4.39, ticket: 232.41, instr: { Beatriz: 0.8, Helena: 0.2 }, pos: [0, 0] },
+  jgs: { nome: "Jaraguá do Sul", alunos: 53, receita: 11320, custo: 8500, passaram: 126, cancel: 56.3, nota: 4.38, ticket: 231.02, instr: { Larissa: 0.647, Camila: 0.353 }, pos: [0, 0] },
+  jve: { nome: "Joinville", alunos: 76, receita: 17144, custo: 15000, passaram: 339, cancel: 76.1, nota: 3.65, ticket: 225.58, instr: { Fernanda: 0.8, Camila: 0.2 }, pos: [0, 0] },
+  bnu: { nome: "Blumenau", alunos: 16, receita: 3196, custo: 6500, passaram: 24, cancel: 33.3, nota: 4.19, ticket: 228.29, instr: { "Patrícia": 1 }, pos: [0, 0] }
+};
+const ORDER = ["rn", "sbs", "jve", "jgs", "bnu"];
+const NEAR = { sbs: ["rn", "jgs", "jve", "bnu"], rn: ["sbs", "jgs", "jve", "bnu"], jgs: ["jve", "sbs", "bnu", "rn"], jve: ["jgs", "sbs", "rn", "bnu"], bnu: ["jgs", "jve", "sbs", "rn"] };
+const INSTR = {
+  Helena: { nota: 4.57, canc: 55.8, cor: "#8FC4A6" }, Marina: { nota: 4.40, canc: 52.1, cor: "#C9B6E4" },
+  Beatriz: { nota: 4.34, canc: 54.4, cor: "#F3C97A" }, Camila: { nota: 4.50, canc: 69.1, cor: "#9CD3F2" },
+  Larissa: { nota: 4.27, canc: 56.3, cor: "#F2B6A0" }, Fernanda: { nota: 3.37, canc: 76.0, cor: "#E98B78" },
+  "Patrícia": { nota: 4.19, canc: 34.8, cor: "#B8D98A" }
+};
+const CANDS = [
+  { id: "aline", nome: "Aline", sobrenome: "Moraes", nota: 4.6, esp: "Vinyasa e Hatha · 8 anos de experiência", cor: "#EC8C63" },
+  { id: "bianca", nome: "Bianca", sobrenome: "Torres", nota: 4.4, esp: "Hatha e Restaurativa · 5 anos", cor: "#F7D27A" },
+  { id: "julia", nome: "Júlia", sobrenome: "Ramos", nota: 4.1, esp: "Yin · recém-formada", cor: "#A9D6E5" }
+];
+const ORC0 = 20000, COST_CLOSE = 5000, COST_INV = 5000, HIRE_EXTRA = 3000;
+CANDS.forEach(c => { INSTR[c.nome] = { nota: c.nota, canc: null, cor: c.cor, nova: true }; });
+
+const fresh = () => ({
+  u: Object.fromEntries(Object.entries(FIX).map(([k, v]) => [k, { open: true, alunos: v.alunos, receita: v.receita, custo: v.custo, passaram: v.passaram, cancel: v.cancel, nota: v.nota, ticket: v.ticket, instr: { ...v.instr }, investido: 0, extra: 0 }])),
+  orc: ORC0, used: [], fired: [], log: [], acts: []
+});
+let S = fresh();
+const HIST = [];
+const BASE = totals(fresh());
+
+function totals(st) {
+  let alunos = 0, receita = 0, custo = 0, cw = 0, pw = 0;
+  Object.values(st.u).forEach(u => {
+    if (!u.open) return;
+    alunos += u.alunos; receita += u.receita; custo += u.custo; cw += u.cancel * u.passaram; pw += u.passaram;
+  });
+  return { alunos, receita, custo, resultado: receita - custo, cancel: pw ? cw / pw : 0, orc: st.orc };
+}
+const brl = v => (v < 0 ? "−" : "") + "R$ " + Math.round(Math.abs(v)).toLocaleString("pt-BR");
+const kfmt = v => (v < 0 ? "−" : "") + "R$ " + (Math.abs(v) / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil";
+const pct = v => v.toFixed(1).replace(".", ",") + "%";
+const n2 = v => v.toFixed(2).replace(".", ",");
+
+function dollSVG(cor, nova) {
+  return `<svg class="doll${nova ? " nova" : ""}" viewBox="0 0 32 40" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="${cor}"/><path d="M4 38c0-9 5-15 12-15s12 6 12 15z" fill="${cor}"/><path d="M9 8c2-5 12-5 14 0" fill="none" stroke="rgba(13,36,30,.45)" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+
+function renderKPIs() {
+  const t = totals(S), b = BASE;
+  const tile = (lbl, now, before, fmt, good, dfmt) => {
+    const d = now - before, sign = Math.abs(d) < 0.05 ? "" : (d > 0 ? "+" : "−");
+    const cls = !sign ? "" : ((d > 0) === good ? "up" : "down");
+    return `<div class="kpi"><span class="kl">${lbl}</span><b>${fmt(now)}</b><span class="kd ${cls}">${sign ? sign + (dfmt || fmt)(Math.abs(d)).replace("−", "") : "sem mudança"}</span><span class="kb">antes: ${fmt(before)}</span></div>`;
+  };
+  $("#kpis").innerHTML =
+    tile("Alunos ativos", t.alunos, b.alunos, v => Math.round(v).toLocaleString("pt-BR"), true) +
+    tile("Receita mensal", t.receita, b.receita, kfmt, true) +
+    tile("Resultado mensal", t.resultado, b.resultado, kfmt, true) +
+    tile("Cancelamento médio", t.cancel, b.cancel, pct, false, v => v.toFixed(1).replace(".", ",") + " p.p.") +
+    tile("Orçamento do conselho", t.orc, b.orc, kfmt, true);
+}
+
+function renderBoard() {
+  const board = $("#board");
+  board.querySelectorAll(".ucard").forEach(c => c.remove());
+  ORDER.forEach(id => {
+    const u = S.u[id], f = FIX[id];
+    const res = u.receita - u.custo;
+    const dolls = Object.keys(u.instr).map(n => `<span class="dl" title="${esc(n)} · nota ${n2(INSTR[n].nota)}">${dollSVG(INSTR[n].cor, INSTR[n].nova)}<span>${esc(n)}</span></span>`).join("");
+    const el = document.createElement("div");
+    el.className = "ucard" + (u.open ? "" : " closed");
+    el.dataset.u = id; el.tabIndex = 0; el.setAttribute("role", "button");
+    el.setAttribute("aria-label", `${f.nome}${u.open ? "" : ", fechada"}`);
+    el.innerHTML = u.open ? `
+      <div class="uh"><b>${esc(f.nome)}</b><span class="ust ${res >= 0 ? "pos" : "neg"}">${res >= 0 ? "no azul" : "no vermelho"}</span></div>
+      <div class="ubig"><span><b>${u.alunos}</b> alunos</span><span><b>${kfmt(u.receita)}</b> receita</span></div>
+      <div class="usm"><span>resultado <b class="${res >= 0 ? "pos" : "neg"}">${kfmt(res)}</b></span><span>cancela <b>${pct(u.cancel)}</b></span><span>nota <b>${n2(u.nota)}</b></span></div>
+      <div class="dolls">${dolls}</div>
+      ${id === "bnu" ? `<div class="umeta"><span style="width:${Math.min(100, u.alunos / 49 * 100)}%"></span><em>${u.alunos} de 49 alunos da meta</em></div>` : ""}
+      ${u.investido ? `<div class="inv">investido ${kfmt(u.investido)}</div>` : ""}`
+      : `<div class="uh"><b>${esc(f.nome)}</b><span class="ust neg">fechada</span></div><div class="wreck">✕</div><p class="cl">Unidade fechada pelo conselho.</p>`;
+    board.appendChild(el);
+  });
+  board.querySelectorAll(".ucard").forEach(c => {
+    c.addEventListener("click", () => { if (SEL) { apply(SEL.tool, c.dataset.u, SEL.cand); clearSel(); } });
+    c.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && SEL) { e.preventDefault(); apply(SEL.tool, c.dataset.u, SEL.cand); clearSel(); } });
+  });
+}
+
+function renderTools() {
+  $("#cands").innerHTML = CANDS.map(c => {
+    const used = S.used.includes(c.id);
+    return `<button type="button" class="tool-item cand${used ? " used" : ""}" data-tool="hire" data-cand="${c.id}" ${used ? "disabled" : ""}>
+      ${dollSVG(c.cor, true)}<span><b>${esc(c.nome)} ${esc(c.sobrenome)}</b><small>nota esperada ${n2(c.nota)} · ${esc(c.esp)}</small></span>${used ? `<em>contratada</em>` : ""}</button>`;
+  }).join("");
+  const left = Math.floor(S.orc / COST_INV);
+  $("#coins-left").textContent = `orçamento: ${kfmt(S.orc)}`;
+  $("#tool-invest").disabled = S.orc < COST_INV;
+  $("#tool-close").disabled = S.orc < COST_CLOSE;
+  bindTools();
+  $("#log").innerHTML = S.log.length ? S.log.map(l => `<li>${l}</li>`).join("") : `<li class="empty">Nenhuma decisão ainda.</li>`;
+  $("#undo").disabled = !HIST.length;
+}
+function renderAll() { renderKPIs(); renderBoard(); renderTools(); }
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 2600);
+}
+function snapshot() { HIST.push(JSON.stringify(S)); }
+
+/* efeitos */
+function shiftNota(u, delta, unitId) {
+  u.nota = Math.max(1, Math.min(5, u.nota + delta));
+  const dc = delta * K_CANCEL;
+  const before = u.cancel;
+  u.cancel = Math.max(15, Math.min(95, u.cancel - dc));
+  const real = before - u.cancel;
+  const extra = Math.round(u.passaram * real / 100);
+  u.alunos = Math.max(0, u.alunos + extra);
+  u.receita = Math.max(0, u.receita + extra * u.ticket);
+  return { real, extra };
+}
+function doClose(id) {
+  const u = S.u[id];
+  const dest = NEAR[id].find(k => S.u[k].open);
+  const mig = dest ? Math.round(u.alunos * 0.2) : 0;
+  const lost = u.alunos - mig;
+  if (dest) { const d = S.u[dest]; d.alunos += mig; d.receita += mig * d.ticket; d.passaram += mig; }
+  S.orc -= COST_CLOSE;
+  S.acts.push({ t: "close", u: id, lost, mig, dest });
+  S.log.push(`Fechou <b>${FIX[id].nome}</b>: ${lost} alunos perdidos${dest ? `, ${mig} migraram para ${FIX[dest].nome}` : ""}.`);
+  Object.assign(u, { open: false, alunos: 0, receita: 0, custo: 0 });
+}
+function doInvest(id) {
+  const u = S.u[id];
+  const ficam = Math.round(10 * (1 - u.cancel / 100));
+  u.alunos += ficam; u.receita += ficam * u.ticket; u.passaram += 10; u.investido += COST_INV;
+  S.orc -= COST_INV;
+  S.acts.push({ t: "invest", u: id, ficam, cancel: u.cancel });
+  S.log.push(`Investiu R$ 5 mil em <b>${FIX[id].nome}</b>: dos 10 alunos novos, ${ficam} ficaram.`);
+}
+function doHire(id, candId, out) {
+  const c = CANDS.find(x => x.id === candId);
+  S.used.push(candId);
+  if (out) {
+    let ganho = 0, parts = [];
+    Object.entries(S.u).forEach(([k, u]) => {
+      if (!(out in u.instr)) return;
+      const peso = u.instr[out];
+      delete u.instr[out]; u.instr[c.nome] = peso;
+      if (!u.open) return;
+      const r = shiftNota(u, (c.nota - INSTR[out].nota) * peso, k);
+      ganho += r.extra; parts.push(`${FIX[k].nome} ${r.extra >= 0 ? "+" : ""}${r.extra} alunos`);
+    });
+    S.fired.push(out);
+    S.acts.push({ t: "hire", u: id, cand: candId, out, ganho });
+    S.log.push(`Demitiu <b>${esc(out)}</b> e contratou <b>${c.nome}</b> (${n2(c.nota)}): ${parts.join(", ")}.`);
+  } else {
+    const u = S.u[id];
+    Object.keys(u.instr).forEach(k => { u.instr[k] *= 0.8; });
+    u.instr[c.nome] = 0.2;
+    u.custo += HIRE_EXTRA;
+    const r = shiftNota(u, (c.nota - u.nota) * 0.2, id);
+    S.acts.push({ t: "extra", u: id, cand: candId, ganho: r.extra });
+    S.log.push(`Contratou <b>${c.nome}</b> a mais em <b>${FIX[id].nome}</b>: +R$ 3 mil/mês de custo, ${r.extra >= 0 ? "+" : ""}${r.extra} alunos.`);
+  }
+}
+
+function apply(tool, id, candId) {
+  const u = S.u[id];
+  if (!u.open) { toast(`${FIX[id].nome} já está fechada.`); return; }
+  if (tool === "close") {
+    if (S.orc < COST_CLOSE) { toast("Sem orçamento: fechar uma unidade custa R$ 5 mil."); return; }
+    snapshot(); doClose(id); renderAll(); flash(id); return;
+  }
+  if (tool === "invest") {
+    if (S.orc < COST_INV) { toast("O orçamento de R$ 20 mil acabou."); return; }
+    snapshot(); doInvest(id); renderAll(); flash(id); return;
+  }
+  if (tool === "hire") {
+    if (S.used.includes(candId)) { toast("Essa candidata já foi contratada."); return; }
+    openModal(id, candId);
+  }
+}
+function flash(id) { const c = $(`.ucard[data-u="${id}"]`); if (c) { c.classList.add("hit"); setTimeout(() => c.classList.remove("hit"), 700); } }
+
+/* janela: quem sai? */
+function openModal(id, candId) {
+  const c = CANDS.find(x => x.id === candId), u = S.u[id];
+  $("#modal-t").textContent = `${c.nome} chega em ${FIX[id].nome}. Quem sai?`;
+  $("#modal-sub").innerHTML = `Nota esperada da ${esc(c.nome)}: <b>${n2(c.nota)}</b>. Veja como cada instrutora da unidade foi avaliada e quantos dos alunos dela cancelaram (perguntas 18 e 14).`;
+  const opts = Object.keys(u.instr).map(n => {
+    const i = INSTR[n], others = Object.keys(S.u).filter(k => k !== id && n in S.u[k].instr).map(k => FIX[k].nome);
+    const bad = i.nota < 4;
+    return `<button type="button" class="mopt${bad ? " bad" : ""}" data-out="${esc(n)}">${dollSVG(i.cor, i.nova)}
+      <span class="mn"><b>${esc(n)}</b><small>${others.length ? `também dá aula em ${others.join(" e ")}: a nova assume lá também` : "dá aula só nesta unidade"}</small></span>
+      <span class="ms"><b>${n2(i.nota)}</b><small>nota</small></span>
+      <span class="ms"><b>${i.canc == null ? "nova" : Math.round(i.canc) + "%"}</b><small>alunos que cancelaram</small></span>
+      <span class="mx">demitir</span></button>`;
+  }).join("") + `<button type="button" class="mopt extra" data-out=""><span class="plus">+</span><span class="mn"><b>Ninguém sai</b><small>contratar a mais: +R$ 3 mil por mês de custo</small></span></button>`;
+  $("#modal-opts").innerHTML = opts;
+  $("#modal-opts").querySelectorAll(".mopt").forEach(b => b.addEventListener("click", () => {
+    closeModal(); snapshot(); doHire(id, candId, b.dataset.out || null); renderAll(); flash(id);
+  }));
+  $("#modal").hidden = false;
+  setTimeout(() => $("#modal-opts .mopt")?.focus(), 30);
+}
+function closeModal() { $("#modal").hidden = true; }
+$("#modal-cancel").addEventListener("click", closeModal);
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); clearSel(); } });
+
+/* arrastar ou clicar */
+let SEL = null, DRAG = null, SUPPRESS = false;
+const TIPS = { close: "Fechar: clique na unidade que o conselho quer fechar.", invest: "Investir: clique na unidade que recebe os R$ 5 mil.", hire: "Contratar: clique na unidade onde ela vai dar aula." };
+function clearSel() { SEL = null; $$(".tool-item").forEach(t => t.classList.remove("sel")); $("#board").classList.remove("armed"); $("#tip").textContent = "Arraste uma ferramenta até uma unidade."; }
+function select(t) {
+  if (SEL && SEL.el === t) { clearSel(); return; }
+  clearSel(); SEL = { tool: t.dataset.tool, cand: t.dataset.cand, el: t };
+  t.classList.add("sel"); $("#board").classList.add("armed"); $("#tip").textContent = TIPS[SEL.tool];
+}
+function cardAt(x, y) { const el = document.elementFromPoint(x, y); return el ? el.closest(".ucard") : null; }
+function bindTools() {
+  $$(".tool-item").forEach(t => {
+    if (t.dataset.bound) return; t.dataset.bound = "1";
+    t.addEventListener("click", () => { if (SUPPRESS) { SUPPRESS = false; return; } if (!t.disabled) select(t); });
+    t.addEventListener("pointerdown", e => {
+      if (t.disabled || e.button !== 0) return;
+      DRAG = { t, x: e.clientX, y: e.clientY, moved: false };
+      t.setPointerCapture(e.pointerId);
+    });
+    t.addEventListener("pointermove", e => {
+      if (!DRAG || DRAG.t !== t) return;
+      if (!DRAG.moved && Math.hypot(e.clientX - DRAG.x, e.clientY - DRAG.y) > 6) {
+        DRAG.moved = true;
+        const g = $("#ghost"); g.innerHTML = t.querySelector("svg").outerHTML; g.hidden = false;
+        document.body.classList.add("dragging");
+      }
+      if (DRAG.moved) {
+        const g = $("#ghost"); g.style.transform = `translate(${e.clientX - 28}px, ${e.clientY - 28}px)`;
+        $$(".ucard").forEach(c => c.classList.remove("over"));
+        const c = cardAt(e.clientX, e.clientY); if (c) c.classList.add("over");
+      }
+    });
+    const end = e => {
+      if (!DRAG || DRAG.t !== t) return;
+      const moved = DRAG.moved; DRAG = null;
+      $("#ghost").hidden = true; document.body.classList.remove("dragging");
+      $$(".ucard").forEach(c => c.classList.remove("over"));
+      if (!moved) return;
+      SUPPRESS = true; setTimeout(() => { SUPPRESS = false; }, 50);
+      const c = e.type === "pointerup" ? cardAt(e.clientX, e.clientY) : null;
+      if (c) { clearSel(); apply(t.dataset.tool, c.dataset.u, t.dataset.cand); }
+    };
+    t.addEventListener("pointerup", end);
+    t.addEventListener("pointercancel", end);
+  });
+}
+
+$("#undo").addEventListener("click", () => { if (!HIST.length) return; S = JSON.parse(HIST.pop()); renderAll(); if (!$("#ata").hidden) buildAta(); });
+$("#reset").addEventListener("click", () => { if (!S.log.length) return; HIST.push(JSON.stringify(S)); S = fresh(); renderAll(); $("#ata").hidden = true; toast("Mesa recomeçada. Dá para desfazer."); });
+$("#finish").addEventListener("click", () => { buildAta(); $("#ata").hidden = false; $("#ata").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); });
+
+/* ---------- ata ---------- */
+function buildAta() {
+  const t = totals(S), b = BASE;
+  const fernanda = S.fired.includes("Fernanda");
+  const jveOther = S.acts.find(a => a.t === "hire" && a.out && a.out !== "Fernanda" && ["Camila"].includes(a.out));
+  const bnu = S.u.bnu;
+  const rec = [];
+  if (fernanda) rec.push(["ok", "Joinville", "Trocou a Fernanda, a instrutora com a menor nota da rede (3,37) e com 76% dos alunos cancelando. Os dados recomendavam exatamente isso."]);
+  else if (!S.u.jve.open) rec.push(["no", "Joinville", "Fechou a maior unidade da rede. Os dados mostravam um problema de retenção, que se resolve trocando quem dá as aulas, e não fechando."]);
+  else if (jveOther) rec.push(["warn", "Joinville", "Trocou uma instrutora em Joinville, mas não a Fernanda. A maior causa dos cancelamentos continua lá."]);
+  else rec.push(["no", "Joinville", "Joinville continua com a Fernanda. Os dados mostram que 76% dos alunos dela cancelaram."]);
+  if (!bnu.open) rec.push(["no", "Blumenau", "Fechou Blumenau. Os dados recomendavam manter: ela dobrou de tamanho em 6 meses e tem o menor cancelamento da rede (33%)."]);
+  else if (bnu.investido) rec.push(["ok", "Blumenau", `Manteve e investiu ${kfmt(bnu.investido)} em captação. Com o menor cancelamento da rede, quase todo aluno novo fica: agora são ${bnu.alunos} de 49.`]);
+  else rec.push(["warn", "Blumenau", "Manteve Blumenau, mas sem investir em captação. Sem alunos novos, a meta de 49 fica longe."]);
+  const healthy = ["sbs", "rn", "jgs"].filter(k => !S.u[k].open);
+  if (healthy.length) healthy.forEach(k => { const a = S.acts.find(x => x.t === "close" && x.u === k); rec.push(["no", FIX[k].nome, `Fechou uma unidade no azul: ${a.lost} alunos perdidos. Os dados não apontavam problema grave aqui.`]); });
+  else rec.push(["ok", "Demais unidades", "Manteve São Bento do Sul, Rio Negrinho e Jaraguá do Sul abertas, todas no azul."]);
+  const invJve = S.acts.filter(a => a.t === "invest" && a.u === "jve" && a.cancel > 70);
+  if (invJve.length) rec.push(["warn", "Investimento", `Investiu ${kfmt(invJve.length * COST_INV)} em Joinville antes de resolver a retenção: de cada 10 alunos novos, só 2 ficaram.`]);
+  const extras = S.acts.filter(a => a.t === "extra");
+  if (extras.length) rec.push(["warn", "Contratações", `Contratou ${extras.length} instrutora(s) a mais sem tirar ninguém: +${kfmt(extras.length * HIRE_EXTRA)} por mês de custo, com pouco ganho de alunos.`]);
+  const okCount = rec.filter(r => r[0] === "ok").length;
+  const ICON = { ok: "✓", no: "✕", warn: "!" };
+  const row = (lbl, a, n, fmt, good, dfmt) => { const d = n - a; const cls = Math.abs(d) < 0.05 ? "" : ((d > 0) === good ? "up" : "down"); return `<tr><td>${lbl}</td><td class="r">${fmt(a)}</td><td class="r"><b>${fmt(n)}</b></td><td class="r ${cls}">${Math.abs(d) < 0.05 ? "—" : (d > 0 ? "+" : "−") + (dfmt || fmt)(Math.abs(d)).replace("−", "")}</td></tr>`; };
+  $("#ata").innerHTML = `<div class="atapaper">
+    <h2>Ata da reunião</h2>
+    <p class="meta">Conselho da Lótus Yoga · 2 de dezembro de 2026 · decisões tomadas com base no banco <span class="mono">lotus_yoga</span></p>
+    <div class="ata-top">
+      <div><b>${SCORE.c} de 3</b><span>palpites certos do conselho nas pautas</span></div>
+      <div><b>${okCount} de 3</b><span>decisões alinhadas com os dados</span></div>
+      <div><b>${S.log.length}</b><span>decisões tomadas na mesa</span></div>
+    </div>
+    <h3>O que o conselho decidiu</h3>
+    ${S.log.length ? `<ol class="ata-log">${S.log.map(l => `<li>${l}</li>`).join("")}</ol>` : `<p class="nolog">O conselho não tomou nenhuma decisão na mesa.</p>`}
+    <h3>Antes e depois</h3>
+    <div class="tbl"><table class="ata-t"><thead><tr><th>Rede</th><th class="r">Antes</th><th class="r">Depois</th><th class="r">Diferença</th></tr></thead><tbody>
+      ${row("Alunos ativos", b.alunos, t.alunos, v => Math.round(v).toLocaleString("pt-BR"), true)}
+      ${row("Receita mensal", b.receita, t.receita, brl, true)}
+      ${row("Resultado mensal", b.resultado, t.resultado, brl, true)}
+      ${row("Cancelamento médio", b.cancel, t.cancel, pct, false, v => v.toFixed(1).replace(".", ",") + " p.p.")}
+      ${row("Orçamento do conselho", b.orc, t.orc, brl, true)}
+    </tbody></table></div>
+    <h3>O conselho e os dados</h3>
+    <ul class="ata-rec">${rec.map(([k, u, txt]) => `<li class="${k}"><span class="ri">${ICON[k]}</span><div><b>${esc(u)}</b><p>${txt}</p></div></li>`).join("")}</ul>
+    <div class="final"><p class="moral">Opinião abre a reunião. Dado fecha a decisão.</p><button type="button" class="btn ghost dark" id="back-mesa">Voltar à mesa</button></div>
+  </div>`;
+  $("#back-mesa").addEventListener("click", () => $("#mesa").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }));
+}
+
+renderAll();
+
+
+/* =====================================================================
+   A SOLUÇÃO: dados reais do banco lotus_yoga
+   ===================================================================== */
+const DBI = {"turmas": [["1", "1", "Hatha", "Helena", "2", "07:00", "60", "18"], ["2", "1", "Hatha", "Helena", "4", "07:00", "60", "18"], ["3", "1", "Hatha", "Helena", "6", "07:00", "60", "18"], ["4", "1", "Hatha", "Helena", "3", "08:30", "60", "18"], ["5", "1", "Hatha", "Helena", "5", "08:30", "60", "18"], ["10", "1", "Restaurativa", "Helena", "7", "09:00", "60", "14"], ["6", "1", "Vinyasa", "Marina", "3", "18:30", "60", "16"], ["7", "1", "Vinyasa", "Marina", "5", "18:30", "60", "16"], ["8", "1", "Yin", "Marina", "2", "19:30", "60", "14"], ["9", "1", "Yin", "Marina", "4", "19:30", "60", "14"], ["11", "2", "Hatha", "Beatriz", "2", "18:00", "60", "14"], ["12", "2", "Hatha", "Beatriz", "4", "18:00", "60", "14"], ["15", "2", "Hatha", "Helena", "6", "18:00", "60", "14"], ["13", "2", "Vinyasa", "Beatriz", "3", "19:00", "60", "14"], ["14", "2", "Vinyasa", "Beatriz", "5", "19:00", "60", "14"], ["20", "3", "Hatha", "Larissa", "2", "07:00", "60", "16"], ["21", "3", "Hatha", "Larissa", "4", "07:00", "60", "16"], ["24", "3", "Ashtanga", "Camila", "7", "09:00", "60", "16"], ["22", "3", "Yin", "Larissa", "3", "12:15", "45", "14"], ["23", "3", "Yin", "Larissa", "5", "12:15", "45", "14"], ["16", "3", "Vinyasa", "Camila", "2", "18:00", "60", "20"], ["18", "3", "Hatha", "Larissa", "3", "18:00", "60", "20"], ["17", "3", "Vinyasa", "Camila", "4", "18:00", "60", "20"], ["19", "3", "Hatha", "Larissa", "5", "18:00", "60", "20"], ["27", "4", "Hatha", "Fernanda", "2", "07:00", "60", "22"], ["28", "4", "Hatha", "Fernanda", "4", "07:00", "60", "22"], ["29", "4", "Hatha", "Fernanda", "6", "07:00", "60", "22"], ["34", "4", "Restaurativa", "Fernanda", "7", "09:00", "60", "18"], ["25", "4", "Vinyasa", "Camila", "3", "18:00", "60", "24"], ["26", "4", "Vinyasa", "Camila", "5", "18:00", "60", "24"], ["30", "4", "Vinyasa", "Fernanda", "2", "19:00", "60", "24"], ["31", "4", "Vinyasa", "Fernanda", "4", "19:00", "60", "24"], ["32", "4", "Yin", "Fernanda", "3", "19:30", "60", "20"], ["33", "4", "Yin", "Fernanda", "5", "19:30", "60", "20"], ["39", "5", "Yin", "Patrícia", "7", "09:00", "60", "14"], ["35", "5", "Hatha", "Patrícia", "2", "18:30", "60", "16"], ["37", "5", "Vinyasa", "Patrícia", "3", "18:30", "60", "16"], ["36", "5", "Hatha", "Patrícia", "4", "18:30", "60", "16"], ["38", "5", "Vinyasa", "Patrícia", "5", "18:30", "60", "16"]], "instr": [["1", "Helena", "Duarte", "RP-SC-1037", "02/2023", "Formada em Hatha Yoga, pratica há 20 anos. Fundou a primeira turma da rede.", "4.57", "7.0", "7", "0"], ["2", "Marina", "Kopp", "RP-SC-1074", "02/2023", "Instrutora de Vinyasa e Yin, com formação em anatomia aplicada ao yoga.", "4.40", "4.0", "4", "0"], ["3", "Beatriz", "Schmitz", "RP-SC-1111", "01/2024", "Começou como aluna da matriz e assumiu a unidade de Rio Negrinho.", "4.34", "4.0", "4", "1"], ["4", "Camila", "Rocha", "RP-SC-1148", "07/2024", "Especialista em Vinyasa e Ashtanga. Atende Jaraguá do Sul e Joinville.", "4.50", "5.0", "5", "0"], ["5", "Larissa", "Weiss", "RP-SC-1185", "07/2024", "Instrutora de Hatha e Yin, foco em alunos iniciantes.", "4.27", "5.5", "6", "0"], ["6", "Fernanda", "Lima", "RP-SC-1222", "03/2025", "Instrutora de Vinyasa e Hatha contratada para a abertura de Joinville.", "3.37", "8.0", "8", "0"], ["7", "Patrícia", "Hoffmann", "RP-SC-1259", "02/2026", "Instrutora responsável pela unidade de Blumenau.", "4.19", "5.0", "5", "0"]], "estilos": [["Hatha", "iniciante", "17"], ["Vinyasa", "intermediario", "12"], ["Yin", "iniciante", "7"], ["Ashtanga", "avancado", "1"], ["Restaurativa", "iniciante", "2"]], "planos": [["Essencial 8 aulas", "189.00", "8", "1", "70"], ["Regular 12 aulas", "229.00", "12", "1", "77"], ["Ilimitado mensal", "279.00", "ilimitado", "1", "43"], ["Ilimitado semestral", "239.00", "ilimitado", "6", "55"]], "unid": [["1", "Lótus São Bento do Sul", "São Bento do Sul", "SC", "Rua Coronel Bley", "412", "Centro", "06/03/2023"], ["2", "Lótus Rio Negrinho", "Rio Negrinho", "SC", "Rua Pedro Simões", "88", "Centro", "05/02/2024"], ["3", "Lótus Jaraguá do Sul", "Jaraguá do Sul", "SC", "Rua Reinoldo Rau", "1150", "Centro", "12/08/2024"], ["4", "Lótus Joinville", "Joinville", "SC", "Rua Visconde de Taunay", "730", "Atiradores", "07/04/2025"], ["5", "Lótus Blumenau", "Blumenau", "SC", "Rua XV de Novembro", "1980", "Centro", "09/03/2026"]], "counts": [["cidade", "5"], ["unidade", "5"], ["pessoa", "735"], ["aluno", "729"], ["instrutora", "7"], ["telefone", "915"], ["estilo", "5"], ["turma", "39"], ["checkin", "39051"], ["plano", "4"], ["assinatura", "4730"], ["pagamento", "5899"]]};
+const fmtN = n => Number(n).toLocaleString("pt-BR");
+const COUNT = Object.fromEntries(DBI.counts.map(([t, n]) => [t, +n]));
+const TOTAL = Object.values(COUNT).reduce((a, b) => a + b, 0);
+const DIAS = { 1: "dom", 2: "seg", 3: "ter", 4: "qua", 5: "qui", 6: "sex", 7: "sáb" };
+const NIVEL = { iniciante: "iniciante", intermediario: "intermediário", avancado: "avançado" };
+const UNID_ID = { 1: "sbs", 2: "rn", 3: "jgs", 4: "jve", 5: "bnu" };
+
+$("#sol-stats").innerHTML = [
+  ["12", "tabelas"], ["13", "chaves estrangeiras"], ["16", "regras CHECK"], ["39", "turmas por semana"], [fmtN(TOTAL), "registros"]
+].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+
+/* estilos e planos */
+const maxT = Math.max(...DBI.estilos.map(e => +e[2]));
+$("#sol-estilos").innerHTML = DBI.estilos.map(([n, lv, t]) =>
+  `<div class="erow"><b>${esc(n)}</b><span class="lvl ${lv}">${NIVEL[lv] || esc(lv)}</span><span class="etr"><i style="width:${t / maxT * 100}%"></i></span><span class="n">${t} turmas</span></div>`).join("");
+$("#sol-planos").innerHTML = DBI.planos.map(([n, p, a, d, h]) =>
+  `<tr><td><b>${esc(n)}</b></td><td class="r">R$ ${Number(p).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</td><td class="r">${a === "ilimitado" ? "ilimitadas" : a}</td><td class="r">${d === "1" ? "1 mês" : d + " meses"}</td><td class="r">${h}</td></tr>`).join("");
+
+/* grade por unidade */
+const INSTR_NOME = Object.fromEntries(DBI.instr.map(r => [r[1], r]));
+function renderUnit(id) {
+  const u = DBI.unid.find(x => x[0] === String(id));
+  const ts = DBI.turmas.filter(t => t[1] === String(id));
+  const horas = [...new Set(ts.map(t => t[5]))].sort();
+  const dias = [2, 3, 4, 5, 6, 7];
+  const cell = (d, h) => {
+    const t = ts.find(x => +x[4] === d && x[5] === h);
+    if (!t) return `<td></td>`;
+    const cor = (INSTR[t[3]] || {}).cor || "#8FC4A6";
+    return `<td class="on" style="--c:${cor}"><b>${esc(t[2])}</b><small>${esc(t[3])} · ${t[7]} vagas</small></td>`;
+  };
+  const porInstr = {};
+  ts.forEach(t => { (porInstr[t[3]] = porInstr[t[3]] || []).push(t); });
+  const instrHtml = Object.entries(porInstr).map(([n, list]) => {
+    const r = INSTR_NOME[n], h = list.reduce((a, t) => a + +t[6], 0) / 60;
+    const estilos = [...new Set(list.map(t => t[2]))].join(", ");
+    return `<div>${dollSVG((INSTR[n] || {}).cor || "#8FC4A6")}<span><b>${esc(n)} ${esc(r[2])}</b><small>${esc(estilos)} · ${list.length} turmas</small></span><em>${String(h).replace(".", ",")} h/sem</em></div>`;
+  }).join("");
+  const vagas = ts.reduce((a, t) => a + +t[7], 0);
+  $("#sol-upanel").innerHTML = `
+    <div class="uinfo">
+      <h4>${esc(u[1].replace("Lótus ", ""))}</h4>
+      <p class="addr">${esc(u[4])}, ${esc(u[5])} · ${esc(u[6])} · ${esc(u[2])}/${esc(u[3])}<br>Aberta em ${esc(u[7])}</p>
+      <div class="kv2"><div><b>${ts.length}</b><span>turmas por semana</span></div><div><b>${fmtN(vagas)}</b><span>vagas por semana</span></div></div>
+      <h5>Instrutoras desta unidade</h5>
+      <div class="uinstr">${instrHtml}</div>
+    </div>
+    <div class="week"><table><thead><tr><th class="h"></th>${dias.map(d => `<th>${DIAS[d]}</th>`).join("")}</tr></thead>
+      <tbody>${horas.map(h => `<tr><th class="h">${h}</th>${dias.map(d => cell(d, h)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  $$("#sol-utabs .utab").forEach(b => b.setAttribute("aria-selected", b.dataset.id === String(id) ? "true" : "false"));
+}
+$("#sol-utabs").innerHTML = DBI.unid.map(u => `<button type="button" class="utab" role="tab" data-id="${u[0]}">${esc(u[1].replace("Lótus ", ""))}</button>`).join("");
+$$("#sol-utabs .utab").forEach(b => b.addEventListener("click", () => renderUnit(b.dataset.id)));
+renderUnit(1);
+
+/* instrutoras */
+$("#sol-instr").innerHTML = DBI.instr.map(([id, n, s, reg, desde, bio, nota, h, nt, aluna]) => {
+  const units = [...new Set(DBI.turmas.filter(t => t[3] === n).map(t => DBI.unid.find(u => u[0] === t[1])[1].replace("Lótus ", "")))];
+  return `<article class="icard">
+    <div class="ih">${dollSVG((INSTR[n] || {}).cor || "#8FC4A6")}<div><h4>${esc(n)} ${esc(s)}</h4><span class="reg">${esc(reg)} · desde ${esc(desde)}</span></div></div>
+    <p>${esc(bio)}</p>
+    <div class="tags">${units.map(x => `<span>${esc(x)}</span>`).join("")}${aluna === "1" ? `<span class="also">também é aluna</span>` : ""}</div>
+    <div class="nums"><div><b>${nt}</b><span>turmas/sem</span></div><div><b>${String(h).replace(".", ",")}</b><span>horas/sem</span></div><div><b class="${+nota < 4 ? "low" : ""}">${String(nota).replace(".", ",")}</b><span>nota média</span></div></div>
+  </article>`;
+}).join("");
+
+/* as 12 tabelas */
+const SCH = [
+  ["Rede", [
+    ["cidade", "Cidades onde a rede tem unidade.", "", [["id_cidade", "INT", "PK"], ["nome", "VARCHAR(100)", "UQ"], ["uf", "CHAR(2)", "UQ CK"]]],
+    ["unidade", "As unidades, com endereço e data de abertura.", "", [["id_unidade", "INT", "PK"], ["id_cidade", "INT", "FK"], ["nome", "VARCHAR(100)", ""], ["logradouro", "VARCHAR(150)", ""], ["numero", "VARCHAR(10)", ""], ["bairro", "VARCHAR(80)", ""], ["cep", "CHAR(8)", "CK"], ["data_abertura", "DATE", ""]]]]],
+  ["Pessoas", [
+    ["pessoa", "Todas as pessoas: alunos e instrutoras.", "superclasse", [["id_pessoa", "INT", "PK"], ["nome", "VARCHAR(60)", ""], ["sobrenome", "VARCHAR(100)", ""], ["cpf", "CHAR(11)", "UQ CK"], ["email", "VARCHAR(120)", "UQ CK"], ["data_nascimento", "DATE", ""], ["logradouro", "VARCHAR(150)", "", 1], ["numero", "VARCHAR(10)", "", 1], ["bairro", "VARCHAR(80)", "", 1], ["cep", "CHAR(8)", "", 1]]],
+    ["aluno", "Dados de quem é aluno.", "subclasse", [["id_pessoa", "INT", "PK FK"], ["data_cadastro", "DATE", ""], ["como_conheceu", "VARCHAR(50)", "", 1]]],
+    ["instrutora", "Dados de quem dá aula.", "subclasse", [["id_pessoa", "INT", "PK FK"], ["registro_profissional", "VARCHAR(30)", "UQ"], ["data_contratacao", "DATE", ""], ["biografia", "TEXT", "", 1]]],
+    ["telefone", "Um ou mais telefones por pessoa.", "multivalorado", [["id_pessoa", "INT", "PK FK"], ["numero", "VARCHAR(15)", "PK"], ["tipo", "ENUM", ""]]]]],
+  ["Aulas", [
+    ["estilo", "Os estilos de yoga oferecidos.", "", [["id_estilo", "INT", "PK"], ["nome", "VARCHAR(50)", "UQ"], ["nivel", "ENUM", ""]]],
+    ["turma", "A grade semanal: dia, horário, estilo e instrutora.", "", [["id_turma", "INT", "PK"], ["id_unidade", "INT", "FK"], ["id_estilo", "INT", "FK"], ["id_instrutora", "INT", "FK"], ["dia_semana", "TINYINT", "CK"], ["hora_inicio", "TIME", ""], ["duracao_min", "SMALLINT", "CK"], ["capacidade_max", "SMALLINT", "CK"]]],
+    ["checkin", "Cada presença de um aluno numa aula, com a nota opcional.", "N:M", [["id_aluno", "INT", "PK FK"], ["id_turma", "INT", "PK FK"], ["data_aula", "DATE", "PK"], ["data_hora_entrada", "DATETIME", ""], ["nota", "TINYINT", "CK", 1]]]]],
+  ["Comercial", [
+    ["plano", "Os planos à venda e o preço mensal.", "", [["id_plano", "INT", "PK"], ["nome", "VARCHAR(60)", "UQ"], ["preco", "DECIMAL(8,2)", "CK"], ["aulas_por_mes", "TINYINT", "CK", 1], ["duracao_meses", "TINYINT", "CK"]]],
+    ["assinatura", "Cada plano contratado, na unidade da matrícula.", "", [["id_assinatura", "INT", "PK"], ["id_aluno", "INT", "FK"], ["id_plano", "INT", "FK"], ["id_unidade", "INT", "FK"], ["data_inicio", "DATE", ""], ["data_fim", "DATE", "CK"], ["status", "ENUM", ""], ["creditos_restantes", "SMALLINT", "CK", 1]]],
+    ["pagamento", "As parcelas mensais de cada assinatura.", "entidade fraca", [["id_assinatura", "INT", "PK FK"], ["num_parcela", "TINYINT", "PK CK"], ["valor", "DECIMAL(8,2)", "CK"], ["data_vencimento", "DATE", ""], ["data_pagamento", "DATE", "CK", 1], ["forma", "ENUM", "CK", 1]]]]]
+];
+const SRELS = [
+  ["cidade", "1:N", "unidade", "unidade.id_cidade", "Uma cidade tem várias unidades"],
+  ["unidade", "1:N", "turma", "turma.id_unidade", "Cada turma acontece numa unidade"],
+  ["unidade", "1:N", "assinatura", "assinatura.id_unidade", "A unidade onde o aluno se matriculou"],
+  ["pessoa", "1:1", "aluno", "aluno.id_pessoa", "Especialização: o aluno é uma pessoa"],
+  ["pessoa", "1:1", "instrutora", "instrutora.id_pessoa", "Especialização: a instrutora é uma pessoa"],
+  ["pessoa", "1:N", "telefone", "telefone.id_pessoa", "Atributo multivalorado que virou tabela"],
+  ["estilo", "1:N", "turma", "turma.id_estilo", "Cada turma é de um estilo"],
+  ["instrutora", "1:N", "turma", "turma.id_instrutora", "Cada turma tem uma instrutora titular"],
+  ["aluno", "N:M", "turma", "checkin.id_aluno + checkin.id_turma", "A única ligação feita por 2 chaves estrangeiras: o checkin aponta para o aluno e para a turma"],
+  ["aluno", "1:N", "assinatura", "assinatura.id_aluno", "O histórico de planos do aluno"],
+  ["plano", "1:N", "assinatura", "assinatura.id_plano", "Cada assinatura segue um plano"],
+  ["assinatura", "1:N", "pagamento", "pagamento.id_assinatura", "Parcelas mensais; pagamento é entidade fraca"]
+];
+const BADGE = { PK: "b-pk", FK: "b-fk", UQ: "b-uq", CK: "b-ck" };
+$("#sol-schema").innerHTML = SCH.map(([g, list]) => `<div class="sgrp"><p>${g}</p>${list.map(([t, d, tag, cols]) => `
+  <article class="tcard" tabindex="0" role="button" aria-pressed="false" data-t="${t}">
+    <header><span class="tn">${t}</span><span class="tm">${fmtN(COUNT[t])} linhas</span></header>
+    ${tag ? `<span class="tag">${tag}</span>` : ""}<p class="td">${d}</p>
+    <div class="cols">${cols.map(([c, ty, k, opt]) => `<div class="crow${opt ? " opt" : ""}"><span class="cn">${c}${k ? k.split(" ").map(x => `<b class="bd ${BADGE[x]}">${x}</b>`).join("") : ""}</span><span class="ct">${ty}</span></div>`).join("")}</div>
+  </article>`).join("")}</div>`).join("");
+function solRels(sel) {
+  const list = sel ? SRELS.filter(r => r[0] === sel || r[2] === sel) : SRELS;
+  $("#sol-rel-t").textContent = sel ? `Ligações de ${sel}` : "Como as tabelas se ligam";
+  $("#sol-rel-clear").hidden = !sel;
+  $("#sol-rels").innerHTML = list.map(([a, c, b, via, txt]) => `<div class="rrow"><span class="rl">${a}</span><span class="card${c.replace(":", "").toLowerCase()}">${c}</span><span class="rl">${b}</span><span class="rt">${txt}<small>via ${via}</small></span></div>`).join("");
+}
+function solPick(t) {
+  const linked = new Set([t]);
+  SRELS.forEach(r => { if (r[0] === t) linked.add(r[2]); if (r[2] === t) linked.add(r[0]); });
+  $$(".tcard").forEach(c => {
+    const on = c.dataset.t === t;
+    c.classList.toggle("sel", on); c.classList.toggle("link", !on && linked.has(c.dataset.t)); c.classList.toggle("dim", !linked.has(c.dataset.t));
+    c.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  solRels(t);
+}
+function solClear() { $$(".tcard").forEach(c => { c.classList.remove("sel", "link", "dim"); c.setAttribute("aria-pressed", "false"); }); solRels(null); }
+$$(".tcard").forEach(c => {
+  c.addEventListener("click", () => c.classList.contains("sel") ? solClear() : solPick(c.dataset.t));
+  c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.click(); } });
+});
+$("#sol-rel-clear").addEventListener("click", solClear);
+solRels(null);
+
+}
+</script>
+</body>
+</html>
